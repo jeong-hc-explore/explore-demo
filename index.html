@@ -1,0 +1,1655 @@
+<meta charset="utf-8">
+<title>eXplore Flow Simulator</title>
+<style>
+  /* ============ TOKENS — light default ============ */
+  :root {
+    --color-navy: #172B5C;
+    --color-cobalt: #2444C5;
+    --color-coral: #E45A3C;
+    --color-ivory: #F2EEE5;
+    --color-white: #FFFFFF;
+    --color-grey-100: #F7F6F2;
+    --color-grey-200: #ECE9E1;
+    --color-grey-300: #DEDACE;
+    --color-grey-500: #918F87;
+    --color-grey-700: #57564F;
+
+    --surface-bg: var(--color-ivory);
+    --surface-card: var(--color-white);
+    --surface-raised: var(--color-white);
+    --surface-sunken: var(--color-grey-100);
+    --surface-navy: var(--color-navy);
+
+    --text-primary: var(--color-navy);
+    --text-secondary: var(--color-grey-700);
+    --text-tertiary: var(--color-grey-500);
+    --text-oncobalt: var(--color-white);
+    --text-onnavy: var(--color-ivory);
+
+    --border-subtle: var(--color-grey-300);
+    --border-strong: var(--color-navy);
+
+    --accent-primary: var(--color-cobalt);
+    --accent-primary-hover: #1c37a3;
+    --accent-required: var(--color-coral);
+
+    --focus-ring: var(--color-cobalt);
+
+    --chip-bg: var(--color-grey-100);
+    --chip-text: var(--color-navy);
+    --lozenge-bg: var(--color-grey-100);
+    --lozenge-text: var(--color-navy);
+
+    --font-sans: Manrope, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 22px;
+    --radius-pill: 999px;
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+
+    --shadow-card: 0 1px 2px rgba(23,43,92,0.06), 0 10px 28px rgba(23,43,92,0.07);
+    --content-max: 1100px;
+  }
+
+  /* ============ TOKENS — OS-level dark mode ============ */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-navy: #172B5C;
+      --color-cobalt: #7C93FF;
+      --color-coral: #FF9270;
+      --color-ivory: #F2EEE5;
+      --color-white: #FFFFFF;
+      --color-grey-100: #24326199;
+      --color-grey-200: #2A3B6E;
+      --color-grey-300: #34457A;
+      --color-grey-500: #9AA4C7;
+      --color-grey-700: #D7DAEC;
+
+      --surface-bg: #0F1B3C;
+      --surface-card: #16244D;
+      --surface-raised: #1B2C5C;
+      --surface-sunken: #101E44;
+      --surface-navy: #0B1530;
+
+      --text-primary: var(--color-ivory);
+      --text-secondary: #C7CDE8;
+      --text-tertiary: #9AA4C7;
+      --text-oncobalt: #0F1B3C;
+      --text-onnavy: var(--color-ivory);
+
+      --border-subtle: #2E3F72;
+      --border-strong: #6F81C2;
+
+      --accent-primary: var(--color-cobalt);
+      --accent-primary-hover: #97A9FF;
+      --accent-required: var(--color-coral);
+
+      --focus-ring: #97A9FF;
+
+      --chip-bg: #1E2E5C;
+      --chip-text: var(--color-ivory);
+      --lozenge-bg: #1E2E5C;
+      --lozenge-text: var(--color-ivory);
+
+      --font-sans: Manrope, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 24px;
+      --space-6: 32px;
+      --space-7: 48px;
+      --space-8: 64px;
+
+      --shadow-card: 0 1px 2px rgba(0,0,0,0.35), 0 10px 28px rgba(0,0,0,0.35);
+      --content-max: 1100px;
+    }
+  }
+
+  /* ============ TOKENS — explicit host-driven overrides ============ */
+  :root[data-theme="dark"] {
+    --color-navy: #172B5C;
+    --color-cobalt: #7C93FF;
+    --color-coral: #FF9270;
+    --color-ivory: #F2EEE5;
+    --color-white: #FFFFFF;
+    --color-grey-100: #24326199;
+    --color-grey-200: #2A3B6E;
+    --color-grey-300: #34457A;
+    --color-grey-500: #9AA4C7;
+    --color-grey-700: #D7DAEC;
+
+    --surface-bg: #0F1B3C;
+    --surface-card: #16244D;
+    --surface-raised: #1B2C5C;
+    --surface-sunken: #101E44;
+    --surface-navy: #0B1530;
+
+    --text-primary: var(--color-ivory);
+    --text-secondary: #C7CDE8;
+    --text-tertiary: #9AA4C7;
+    --text-oncobalt: #0F1B3C;
+    --text-onnavy: var(--color-ivory);
+
+    --border-subtle: #2E3F72;
+    --border-strong: #6F81C2;
+
+    --accent-primary: var(--color-cobalt);
+    --accent-primary-hover: #97A9FF;
+    --accent-required: var(--color-coral);
+
+    --focus-ring: #97A9FF;
+
+    --chip-bg: #1E2E5C;
+    --chip-text: var(--color-ivory);
+    --lozenge-bg: #1E2E5C;
+    --lozenge-text: var(--color-ivory);
+
+    --font-sans: Manrope, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 22px;
+    --radius-pill: 999px;
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+
+    --shadow-card: 0 1px 2px rgba(0,0,0,0.35), 0 10px 28px rgba(0,0,0,0.35);
+    --content-max: 1100px;
+  }
+
+  :root[data-theme="light"] {
+    --color-navy: #172B5C;
+    --color-cobalt: #2444C5;
+    --color-coral: #E45A3C;
+    --color-ivory: #F2EEE5;
+    --color-white: #FFFFFF;
+    --color-grey-100: #F7F6F2;
+    --color-grey-200: #ECE9E1;
+    --color-grey-300: #DEDACE;
+    --color-grey-500: #918F87;
+    --color-grey-700: #57564F;
+
+    --surface-bg: var(--color-ivory);
+    --surface-card: var(--color-white);
+    --surface-raised: var(--color-white);
+    --surface-sunken: var(--color-grey-100);
+    --surface-navy: var(--color-navy);
+
+    --text-primary: var(--color-navy);
+    --text-secondary: var(--color-grey-700);
+    --text-tertiary: var(--color-grey-500);
+    --text-oncobalt: var(--color-white);
+    --text-onnavy: var(--color-ivory);
+
+    --border-subtle: var(--color-grey-300);
+    --border-strong: var(--color-navy);
+
+    --accent-primary: var(--color-cobalt);
+    --accent-primary-hover: #1c37a3;
+    --accent-required: var(--color-coral);
+
+    --focus-ring: var(--color-cobalt);
+
+    --chip-bg: var(--color-grey-100);
+    --chip-text: var(--color-navy);
+    --lozenge-bg: var(--color-grey-100);
+    --lozenge-text: var(--color-navy);
+
+    --font-sans: Manrope, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 22px;
+    --radius-pill: 999px;
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+
+    --shadow-card: 0 1px 2px rgba(23,43,92,0.06), 0 10px 28px rgba(23,43,92,0.07);
+    --content-max: 1100px;
+  }
+
+  /* ============ RESET-ish / base ============ */
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .sim-root {
+    font-family: var(--font-sans);
+    background: var(--surface-bg);
+    color: var(--text-primary);
+    line-height: 1.5;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  .sim-root h1, .sim-root h2, .sim-root h3, .sim-root h4 { font-family: var(--font-sans); font-weight: 700; letter-spacing: -0.01em; margin: 0 0 var(--space-2) 0; }
+  .sim-root p { margin: 0 0 var(--space-3) 0; }
+  .sim-root a { color: var(--accent-primary); }
+  .sim-root button, .sim-root input, .sim-root textarea, .sim-root select { font-family: inherit; font-size: inherit; color: inherit; }
+
+  *:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sim-root *, .sim-root *::before, .sim-root *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* ============ Simulation banner ============ */
+  .sim-banner {
+    background: var(--surface-navy);
+    color: var(--text-onnavy);
+    text-align: center;
+    font-size: 0.8rem;
+    letter-spacing: 0.02em;
+    padding: 6px var(--space-3);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+
+  /* ============ Header ============ */
+  .app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-5);
+    max-width: var(--content-max);
+    margin: 0 auto;
+    flex-wrap: wrap;
+  }
+  .brand-mark { display: flex; align-items: center; gap: var(--space-2); }
+  .brand-mark .wordmark { font-weight: 800; font-size: 1.05rem; }
+  .brand-mark .product-line { font-size: 0.78rem; color: var(--text-secondary); font-style: italic; }
+
+  .bts-control {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+    padding: 6px 10px 6px 14px;
+    box-shadow: var(--shadow-card);
+  }
+  .bts-control span { font-size: 0.82rem; font-weight: 600; }
+  .switch {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 40px;
+    height: 22px;
+    border-radius: var(--radius-pill);
+    background: var(--border-subtle);
+    position: relative;
+    cursor: pointer;
+    border: none;
+    transition: background 0.15s ease;
+  }
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--surface-card);
+    transition: transform 0.15s ease;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  }
+  .switch[aria-checked="true"] { background: var(--accent-primary); }
+  .switch[aria-checked="true"]::after { transform: translateX(18px); }
+
+  /* ============ Step rail ============ */
+  .step-rail {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: 0 var(--space-5) var(--space-4) var(--space-5);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .step-rail button {
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    padding: 10px 18px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .step-rail button .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--surface-sunken);
+    font-size: 0.72rem;
+  }
+  .step-rail button:hover { border-color: var(--accent-primary); color: var(--text-primary); }
+  .step-rail button[aria-current="step"] {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: var(--text-oncobalt);
+  }
+  .step-rail button[aria-current="step"] .num { background: rgba(255,255,255,0.25); color: var(--text-oncobalt); }
+
+  /* ============ Main / screens ============ */
+  main.sim-main {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: 0 var(--space-5) var(--space-8) var(--space-5);
+  }
+  .screen { display: none; }
+  .screen.is-active { display: block; }
+  .screen-head { margin-bottom: var(--space-5); }
+  .screen-head .eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; color: var(--accent-primary); font-weight: 700; }
+  .screen-head h2 { font-size: 1.9rem; margin-top: var(--space-1); }
+  .screen-head .dek { color: var(--text-secondary); max-width: 68ch; font-size: 1rem; }
+
+  .card {
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    padding: var(--space-5);
+    margin-bottom: var(--space-5);
+  }
+  .card h3 { font-size: 1.15rem; }
+
+  /* ============ Behind the scenes rail ============ */
+  .bts-panel {
+    display: none;
+    border: 1px dashed var(--accent-primary);
+    background: var(--surface-sunken);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    margin: var(--space-4) 0 var(--space-5) 0;
+    font-size: 0.88rem;
+  }
+  body.bts-on .bts-panel { display: block; }
+  .bts-panel .bts-title {
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    font-weight: 800;
+    color: var(--accent-primary);
+    margin-bottom: var(--space-2);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .bts-panel dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px var(--space-3); }
+  .bts-panel dt { font-weight: 700; color: var(--text-secondary); white-space: nowrap; }
+  .bts-panel dd { margin: 0; }
+  .bts-panel ul { margin: 4px 0; padding-left: 1.1em; }
+  .api-tag { display: inline-block; background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 2px 8px; font-size: 0.78rem; margin: 2px 4px 2px 0; }
+  .api-tag.discovery { border-color: var(--accent-primary); }
+  .api-tag.reference { border-style: dashed; }
+
+  /* ============ Form elements ============ */
+  .field-group { margin-bottom: var(--space-5); }
+  label.field-label { display: block; font-weight: 700; margin-bottom: 4px; }
+  .req-tag { display: block; font-style: italic; text-transform: lowercase; font-size: 0.76rem; color: var(--accent-required); margin-bottom: 6px; }
+  .opt-tag { display: block; font-style: italic; text-transform: lowercase; font-size: 0.76rem; color: var(--text-tertiary); margin-bottom: 6px; }
+  .field-hint { color: var(--text-secondary); font-size: 0.86rem; margin-bottom: 6px; }
+  input[type="text"], input[type="email"], textarea, select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-card);
+    color: var(--text-primary);
+  }
+  textarea { resize: vertical; min-height: 96px; }
+  .word-counter { font-size: 0.82rem; color: var(--text-secondary); margin-top: 6px; }
+  .word-counter.ok { color: #1e7a46; }
+  .checkbox-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .checkbox-grid { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-3); }
+  .deep-dive-item { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: var(--space-3); background: var(--surface-sunken); }
+  .deep-dive-item .contextual-field { display: none; margin-top: 8px; }
+  .deep-dive-item input:checked ~ .contextual-field { display: block; }
+  .deep-dive-item label { font-weight: 600; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: var(--radius-pill);
+    border: 1px solid transparent;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.92rem;
+  }
+  .btn-primary { background: var(--accent-primary); color: var(--text-oncobalt); }
+  .btn-primary:hover { background: var(--accent-primary-hover); }
+  .btn-secondary { background: transparent; color: var(--accent-primary); border-color: var(--accent-primary); }
+  .btn-ghost { background: transparent; color: var(--text-secondary); border-color: var(--border-subtle); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .action-row { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-5); }
+
+  /* ============ Lozenges / chips ============ */
+  .lozenge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--lozenge-bg);
+    color: var(--lozenge-text);
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin: 0 6px 6px 0;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--chip-bg);
+    color: var(--chip-text);
+    font-size: 0.85rem;
+    margin: 0 6px 6px 0;
+    border: 1px solid var(--border-subtle);
+  }
+
+  /* ============ Processing screen ============ */
+  .stage-track { display: flex; flex-direction: column; gap: 10px; margin-bottom: var(--space-5); }
+  .stage-item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 14px; border-radius: var(--radius-md); }
+  .stage-item .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--border-subtle); margin-top: 4px; flex-shrink: 0; }
+  .stage-item.done .dot { background: var(--accent-primary); }
+  .stage-item.active { background: var(--surface-sunken); }
+  .stage-item.active .dot { background: var(--accent-required); }
+  .stage-item h4 { margin: 0; font-size: 0.98rem; }
+  .stage-item p { margin: 2px 0 0 0; font-size: 0.86rem; color: var(--text-secondary); }
+
+  .timer-row { display: flex; flex-wrap: wrap; gap: var(--space-5); align-items: center; margin-bottom: var(--space-4); }
+  .timer-stat .label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); }
+  .timer-stat .value { font-size: 1.4rem; font-weight: 800; }
+  .progress-bar-track { height: 8px; border-radius: var(--radius-pill); background: var(--surface-sunken); overflow: hidden; margin: var(--space-3) 0; }
+  .progress-bar-fill { height: 100%; background: var(--accent-primary); width: 0%; transition: width 0.2s linear; }
+  @media (prefers-reduced-motion: reduce) { .progress-bar-fill { transition: none; } }
+
+  /* ============ Results ============ */
+  .cut-card { background: var(--surface-sunken); border-radius: var(--radius-lg); padding: var(--space-5); margin-bottom: var(--space-5); border: 1px solid var(--border-subtle); }
+  .community-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-5); }
+  .community-card { background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: var(--space-4); box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 10px; }
+  .community-card .order-tag { font-size: 0.72rem; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.06em; }
+  .community-card h3 { font-size: 1.2rem; }
+  .synth-teaser { font-style: italic; color: var(--text-secondary); }
+  .dna-card { background: var(--surface-navy); color: var(--text-onnavy); border-radius: var(--radius-lg); padding: var(--space-5); }
+  .dna-card h3 { color: var(--text-onnavy); }
+
+  /* ============ Community detail ============ */
+  .synth-statement {
+    font-size: 1.35rem;
+    line-height: 1.5;
+    font-style: italic;
+    font-weight: 500;
+    border-left: 4px solid var(--accent-primary);
+    padding: var(--space-2) var(--space-5);
+    margin: var(--space-4) 0 var(--space-6) 0;
+    color: var(--text-primary);
+  }
+  .interest-groups { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); margin-bottom: var(--space-5); }
+  @media (max-width: 640px) { .interest-groups { grid-template-columns: 1fr; } }
+  .group-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); margin-bottom: 8px; font-weight: 700; }
+  .behavior-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+  .behavior-list li { padding: var(--space-3); background: var(--surface-sunken); border-radius: var(--radius-md); }
+  .channel-table-wrapper, .source-table-wrapper { overflow-x: auto; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); }
+  table.sim-table { border-collapse: collapse; width: 100%; min-width: 640px; }
+  table.sim-table th, table.sim-table td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border-subtle); font-size: 0.88rem; }
+  table.sim-table th { background: var(--surface-sunken); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); }
+  .evidence-strength-note { font-size: 0.8rem; color: var(--text-secondary); font-style: italic; margin: -6px 0 var(--space-3) 0; }
+
+  .affinity-cloud { display: flex; flex-wrap: wrap; margin-bottom: var(--space-3); }
+  .pub-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .pub-list li { background: var(--surface-sunken); border-radius: var(--radius-md); padding: var(--space-3); flex: 1 1 200px; }
+  .inspiration-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: var(--space-4); }
+  .inspiration-card { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: var(--space-3); background: var(--surface-card); }
+  .inspiration-card .src-class { font-size: 0.7rem; text-transform: uppercase; color: var(--accent-primary); font-weight: 700; letter-spacing: 0.05em; }
+  .inspiration-card .why { font-size: 0.84rem; color: var(--text-secondary); margin-top: 6px; }
+  .source-link-btn { background: none; border: none; padding: 0; color: var(--accent-primary); text-decoration: underline; cursor: pointer; font-size: inherit; font-family: inherit; }
+
+  /* ============ How We Know ============ */
+  .evidence-chain { display: flex; align-items: stretch; gap: 0; overflow-x: auto; margin-bottom: var(--space-6); border-radius: var(--radius-md); }
+  .chain-step { background: var(--surface-card); border: 1px solid var(--border-subtle); padding: var(--space-3) var(--space-4); min-width: 150px; flex-shrink: 0; }
+  .chain-step .chain-num { font-size: 0.7rem; color: var(--accent-primary); font-weight: 800; }
+  .chain-step h4 { font-size: 0.92rem; margin: 4px 0; }
+  .chain-step p { font-size: 0.78rem; color: var(--text-secondary); margin: 0; }
+  .chain-arrow { display: flex; align-items: center; justify-content: center; width: 28px; flex-shrink: 0; color: var(--text-tertiary); background: var(--surface-sunken); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
+
+  .claim-block { border-bottom: 1px solid var(--border-subtle); padding: var(--space-4) 0; }
+  .claim-block:last-child { border-bottom: none; }
+  .claim-block .claim-kind { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-tertiary); font-weight: 700; }
+  .claim-block p.claim-text { font-size: 1rem; margin: 4px 0 8px 0; }
+  details.sources-disclosure summary { cursor: pointer; color: var(--accent-primary); font-weight: 700; font-size: 0.86rem; }
+  details.sources-disclosure summary::marker { color: var(--accent-primary); }
+  .source-row { display: grid; grid-template-columns: 2fr 1.2fr 1fr 1fr 1.4fr; gap: var(--space-3); padding: 10px 0; border-top: 1px solid var(--border-subtle); font-size: 0.84rem; align-items: center; }
+  .source-row.head { font-weight: 700; color: var(--text-secondary); font-size: 0.72rem; text-transform: uppercase; border-top: none; }
+  .source-class-badge { display: inline-block; background: var(--surface-sunken); border-radius: var(--radius-sm); padding: 2px 8px; font-size: 0.76rem; }
+
+  /* ============ Export ============ */
+  .export-page-list { list-style: none; margin: 0; padding: 0; counter-reset: page; }
+  .export-page-list li { counter-increment: page; display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border-subtle); align-items: baseline; }
+  .export-page-list li::before { content: "0" counter(page); font-weight: 800; color: var(--accent-primary); font-size: 0.9rem; min-width: 24px; }
+  .format-badges { display: flex; gap: var(--space-3); margin: var(--space-3) 0; }
+  .format-badge { background: var(--surface-sunken); border-radius: var(--radius-sm); padding: 10px 16px; font-weight: 700; font-size: 0.86rem; flex: 1; text-align: center; }
+  .export-mock-canvas { background: var(--surface-navy); color: var(--text-onnavy); border-radius: var(--radius-lg); padding: var(--space-6) var(--space-5); position: relative; aspect-ratio: 16/9; display: flex; flex-direction: column; justify-content: flex-end; }
+  .export-mock-canvas .signature { position: absolute; bottom: var(--space-3); right: var(--space-4); font-size: 0.76rem; opacity: 0.8; }
+  .audit-check-list { list-style: none; margin: 6px 0 0 0; padding: 0; }
+  .audit-check-list li { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dotted var(--border-subtle); }
+  .pass-badge { color: #1e7a46; font-weight: 800; }
+
+  /* ============ Modal ============ */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(15,20,40,0.55); display: flex; align-items: center; justify-content: center; z-index: 100; padding: var(--space-4); }
+  .modal-overlay.hidden { display: none; }
+  .modal-box { background: var(--surface-card); border-radius: var(--radius-lg); padding: var(--space-6); max-width: 480px; width: 100%; box-shadow: var(--shadow-card); }
+  .modal-box h3 { font-size: 1.2rem; }
+  .modal-box ul { padding-left: 1.2em; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: var(--space-3); margin-top: var(--space-5); }
+
+  /* ============ Toast ============ */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--surface-navy);
+    color: var(--text-onnavy);
+    padding: 12px 20px;
+    border-radius: var(--radius-pill);
+    font-size: 0.88rem;
+    z-index: 200;
+    box-shadow: var(--shadow-card);
+    max-width: 90vw;
+  }
+  .toast.hidden { display: none; }
+
+  .footnote { max-width: var(--content-max); margin: 0 auto; padding: var(--space-5); color: var(--text-tertiary); font-size: 0.78rem; text-align: center; }
+
+  .hidden { display: none !important; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+</style>
+
+<div class="sim-root" id="sim-root">
+
+  <header class="app-header">
+    <div class="brand-mark">
+      <svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+        <circle cx="11" cy="14" r="9" fill="var(--color-cobalt)" opacity="0.9"></circle>
+        <circle cx="17" cy="12" r="9" fill="var(--color-ivory)" opacity="0.9"></circle>
+        <circle cx="14" cy="13" r="3" fill="var(--color-navy)"></circle>
+        <circle cx="14" cy="13" r="1.2" fill="var(--color-coral)"></circle>
+      </svg>
+      <div>
+        <div class="wordmark">HumanCoded eXplore</div>
+        <div class="product-line">Find your place. Find your people.</div>
+      </div>
+    </div>
+    <div class="bts-control">
+      <span>Behind the scenes</span>
+      <button type="button" class="switch" id="bts-toggle" role="switch" aria-checked="false" aria-label="Toggle behind-the-scenes pipeline annotations"></button>
+    </div>
+  </header>
+
+  <nav class="step-rail" aria-label="eXplore flow steps">
+    <button type="button" data-step="intake" aria-current="step"><span class="num">1</span> Intake</button>
+    <button type="button" data-step="processing"><span class="num">2</span> Processing</button>
+    <button type="button" data-step="results"><span class="num">3</span> Results</button>
+    <button type="button" data-step="community"><span class="num">4</span> Community</button>
+    <button type="button" data-step="howweknow"><span class="num">5</span> How We Know</button>
+    <button type="button" data-step="export"><span class="num">6</span> Export</button>
+  </nav>
+
+  <main class="sim-main">
+
+    <!-- ======================= 1. INTAKE ======================= -->
+    <section class="screen is-active" id="screen-intake" aria-labelledby="intake-heading">
+      <div class="screen-head">
+        <div class="eyebrow">Step 1 of 6</div>
+        <h2 id="intake-heading">Let's begin a conversation about your brand</h2>
+        <p class="dek">One page. Six short sections. This is the intake HumanCoded uses to understand a brand well enough to start looking for where it belongs in culture.</p>
+      </div>
+
+      <div class="bts-panel">
+        <div class="bts-title">Behind the scenes — Intake</div>
+        <p>Nothing is called yet. Once you select <strong>Explore</strong>, GPT-5.6 normalizes this intake into a structured assignment and drafts the research plan — that's the first processing stage.</p>
+      </div>
+
+      <form id="intake-form">
+        <!-- Section 01 -->
+        <div class="card">
+          <h3>01 — What are we exploring?</h3>
+          <div class="field-group">
+            <label class="field-label" for="field-brand">Brand</label>
+            <span class="req-tag">required</span>
+            <input type="text" id="field-brand" name="brand" value="Oikos" autocomplete="off">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="field-brand-url">Brand URL</label>
+            <span class="opt-tag">recommended</span>
+            <input type="text" id="field-brand-url" name="brandUrl" value="oikosyogurt.com" autocomplete="off">
+          </div>
+        </div>
+
+        <!-- Section 02 -->
+        <div class="card">
+          <h3>02 — What are you curious about?</h3>
+          <p class="field-hint">Share the brand or business question in your own words, along with any context that helps explain what prompted it. Include an existing perspective if you would like the exploration to examine it. Still figuring it out? That's okay. Start with what you know.</p>
+          <div class="field-group">
+            <label class="field-label" for="field-curiosity">Your curiosity</label>
+            <span class="req-tag">required — at least eight words</span>
+            <textarea id="field-curiosity" name="curiosity" rows="4">In the world of everyone talking about and brands are creating content about protein, how does Oikos high protein greek yogurt stand out and attract the interests of the protein curious.</textarea>
+            <div class="word-counter" id="word-counter">0 of 8 words</div>
+          </div>
+        </div>
+
+        <!-- Section 03 -->
+        <div class="card">
+          <h3>03 — Where should we focus?</h3>
+          <div class="field-group">
+            <span class="req-tag" style="margin-bottom:8px;">required — select at least one, or describe your focus below</span>
+            <div class="checkbox-grid" id="market-checks">
+              <label class="checkbox-row"><input type="checkbox" class="market-checkbox" value="United States" checked> United States</label>
+              <label class="checkbox-row"><input type="checkbox" class="market-checkbox" value="Canada"> Canada</label>
+              <label class="checkbox-row"><input type="checkbox" class="market-checkbox" value="United Kingdom"> United Kingdom</label>
+            </div>
+            <label class="field-label" for="field-market-open">States, cities, regions, language requirements, age restrictions, or other practical boundaries</label>
+            <input type="text" id="field-market-open" name="marketOpen" value="Los Angeles, San Francisco, Austin, New York, Colorado, Miami, Chicago" placeholder="e.g. Austin and Sun Belt metros, or nationwide">
+          </div>
+        </div>
+
+        <!-- Section 04 -->
+        <div class="card">
+          <h3>04 — Where would you like a deeper dive?</h3>
+          <span class="opt-tag">optional — each selection opens its own field</span>
+          <div class="checkbox-grid">
+            <div class="deep-dive-item"><label><input type="checkbox" checked> Moments and occasions</label><textarea class="contextual-field" rows="2" placeholder="e.g. the rushed weekday breakfast, post-workout refuel, the 3pm desk snack"></textarea></div>
+            <div class="deep-dive-item"><label><input type="checkbox"> Competitive context</label><textarea class="contextual-field" rows="2" placeholder="Who else is competing for this occasion?"></textarea></div>
+            <div class="deep-dive-item"><label><input type="checkbox"> Shopping and spending</label><textarea class="contextual-field" rows="2" placeholder="Where and how is this bought?"></textarea></div>
+            <div class="deep-dive-item"><label><input type="checkbox" checked> Entertainment and media</label><textarea class="contextual-field" rows="2" placeholder="What's playing in the background of this occasion?"></textarea></div>
+            <div class="deep-dive-item"><label><input type="checkbox"> Places and environments</label><textarea class="contextual-field" rows="2" placeholder="Where does this happen?"></textarea></div>
+            <div class="deep-dive-item"><label><input type="checkbox"> Values and identity</label><textarea class="contextual-field" rows="2" placeholder="What does choosing this say about someone?"></textarea></div>
+            <div class="deep-dive-item"><label><input type="checkbox" checked> Emerging behaviors</label><textarea class="contextual-field" rows="2" placeholder="What's new or shifting here?"></textarea></div>
+            <div class="deep-dive-item"><label><input type="checkbox" checked> Cultural trends</label><textarea class="contextual-field" rows="2" placeholder="What broader cultural current does this ride on?"></textarea></div>
+          </div>
+        </div>
+
+        <!-- Section 05 -->
+        <div class="card">
+          <h3>05 — Anything you'd like us to keep in mind?</h3>
+          <span class="opt-tag">optional</span>
+          <div class="field-group">
+            <label class="field-label visually-hidden" for="field-considerations">Practical considerations</label>
+            <textarea id="field-considerations" rows="3" placeholder="Sensitive topics, age restrictions, brand-safety considerations, cultural or identity sensitivities, or claims that need careful treatment.">heavy social media usage and cultural interests and occasions for different groups of people. This should include interests around protein, yogurt as well as cultural interests around healthy lifestyle, health maxing, female strength training, yogurt as a healthy snack and yogurt and protein for menopause and hormonal changes.</textarea>
+          </div>
+        </div>
+
+        <!-- Section 06 -->
+        <div class="card">
+          <h3>06 — Would you like to add anything?</h3>
+          <span class="opt-tag">optional</span>
+          <div class="field-group">
+            <label class="field-label visually-hidden" for="field-upload">Supporting uploads</label>
+            <input type="file" id="field-upload" multiple>
+            <p class="field-hint" style="margin-top:8px;">Brand strategy, product information, campaign briefs, previous research, audience work or customer interviews.</p>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-primary" id="explore-btn">Explore</button>
+          <button type="button" class="btn btn-secondary" id="download-brief-btn">Download Project Brief</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ======================= 2. PROCESSING ======================= -->
+    <section class="screen" id="screen-processing" aria-labelledby="processing-heading">
+      <div class="screen-head">
+        <div class="eyebrow">Step 2 of 6</div>
+        <h2 id="processing-heading">HumanCoded is exploring Oikos</h2>
+        <p class="dek">Real research is running in the cloud. Here's what's happening, without the engineering detail.</p>
+      </div>
+
+      <div class="card">
+        <div class="timer-row">
+          <div class="timer-stat">
+            <div class="label">Elapsed</div>
+            <div class="value" id="elapsed-value">00:00</div>
+          </div>
+          <div class="timer-stat">
+            <div class="label">Estimated remaining</div>
+            <div class="value" id="remaining-value">00:16</div>
+          </div>
+          <div class="timer-stat">
+            <div class="label">Status</div>
+            <div class="value" id="run-status" style="font-size:1rem;">Running</div>
+          </div>
+          <button type="button" class="btn btn-secondary" id="play-pause-btn">Pause</button>
+        </div>
+        <div class="progress-bar-track"><div class="progress-bar-fill" id="progress-fill"></div></div>
+        <p class="field-hint">A standard exploration targets approximately 6–10 minutes. This simulator compresses that into seconds so you can watch the whole run — the stage logic and timer are real, only the clock is sped up.</p>
+      </div>
+
+      <div class="card">
+        <h3>Currently examining</h3>
+        <p id="current-evidence-text">Assignment intake — no external evidence yet.</p>
+        <div class="checkbox-row" style="margin-top:10px;">
+          <input type="checkbox" id="notify-checkbox">
+          <label for="notify-checkbox">Email me when this is ready <span class="opt-tag" style="display:inline;">(mock — no email is sent in this simulator)</span></label>
+        </div>
+        <input type="email" id="notify-email" placeholder="you@brand.com" disabled style="margin-top:8px; max-width:320px;">
+      </div>
+
+      <div class="bts-panel" id="bts-processing">
+        <div class="bts-title">Behind the scenes — current stage</div>
+        <dl>
+          <dt>Model</dt><dd id="bts-model">GPT-5.6 (intake normalization)</dd>
+          <dt>Discovery APIs</dt><dd id="bts-discovery">—</dd>
+          <dt>Evidence APIs</dt><dd id="bts-evidence-apis">—</dd>
+          <dt>Reference datasets</dt><dd id="bts-reference">—</dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h3>Stages</h3>
+        <div class="stage-track" id="stage-track"></div>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-primary" data-goto="results">View results</button>
+      </div>
+    </section>
+
+    <!-- ======================= 3. RESULTS ======================= -->
+    <section class="screen" id="screen-results" aria-labelledby="results-heading">
+      <div class="screen-head">
+        <div class="eyebrow">Step 3 of 6</div>
+        <h2 id="results-heading">Five communities graduated</h2>
+        <p class="dek">This is the invitation into Oikos' cultural world. Select a community to enter Their World.</p>
+      </div>
+
+      <div class="bts-panel">
+        <div class="bts-title">Behind the scenes — Results</div>
+        <p>Candidate clusters come from embeddings (text-embedding-3-large) and deterministic clustering — no model writes prose at this stage. GPT-5.6 interprets and tests separation on the candidates; deterministic code runs the stability and source-count checks (graduation, D3). Only graduated evidence packets are handed to Claude Sonnet 5, which performs every naming and narrative step below.</p>
+      </div>
+
+      <div class="cut-card">
+        <h3>6 candidate patterns found → 5 graduated</h3>
+        <p>HumanCoded's research surfaced six candidate patterns in how people relate to Oikos. One didn't make it into this report — not because the material was uninteresting, but because it couldn't yet clear the bar every graduated community has to clear: it rested on too few independent sources once duplicates were removed, so it stayed a lead rather than a finding.</p>
+        <p style="margin-bottom:0;">Fewer is a valid result. The five communities below are the ones the evidence actually supports.</p>
+      </div>
+
+      <div class="community-grid">
+        <div class="community-card">
+          <div class="order-tag">Community 01</div>
+          <h3>The Strong Girl Internet</h3>
+          <p class="synth-teaser">Protein is part of their identity — but strength is about feeling capable, not looking a certain way.</p>
+          <div><span class="lozenge">Strength training</span><span class="lozenge">High-protein recipes</span><span class="lozenge">Gym culture</span></div>
+          <button type="button" class="btn btn-secondary" data-goto="community">Open Their World</button>
+        </div>
+        <div class="community-card">
+          <div class="order-tag">Community 02</div>
+          <h3>The Wellness Maxxers</h3>
+          <p class="synth-teaser">They are always looking for the next small upgrade that makes them feel better, perform better or live better.</p>
+          <div><span class="lozenge">Sleep optimization</span><span class="lozenge">Wearables</span><span class="lozenge">Functional foods</span></div>
+          <button type="button" class="btn btn-secondary" data-goto="community">Open Their World</button>
+        </div>
+        <div class="community-card">
+          <div class="order-tag">Community 03</div>
+          <h3>The Little Treat Club</h3>
+          <p class="synth-teaser">They refuse the tradeoff between "good for me" and "actually delicious." The treat is the point.</p>
+          <div><span class="lozenge">Little-treat culture</span><span class="lozenge">Food TikTok</span><span class="lozenge">Dessert hunting</span></div>
+          <button type="button" class="btn btn-secondary" data-goto="community">Open Their World</button>
+        </div>
+        <div class="community-card">
+          <div class="order-tag">Community 04</div>
+          <h3>The Hot Mess Express</h3>
+          <p class="synth-teaser">Their lives are full. They don't want a perfect wellness routine — they want fuel that works in the cracks.</p>
+          <div><span class="lozenge">Grab-and-go snacks</span><span class="lozenge">Commute culture</span><span class="lozenge">Side hustles</span></div>
+          <button type="button" class="btn btn-secondary" data-goto="community">Open Their World</button>
+        </div>
+        <div class="community-card">
+          <div class="order-tag">Community 05</div>
+          <h3>The Menopause Mavens</h3>
+          <p class="synth-teaser">They are rewriting the rules for a changing body — with strength, energy and confidence as the goal.</p>
+          <div><span class="lozenge">Hormone wellness</span><span class="lozenge">Strength training</span><span class="lozenge">Longevity</span></div>
+          <button type="button" class="btn btn-secondary" data-goto="community">Open Their World</button>
+        </div>
+      </div>
+
+      <div class="dna-card">
+        <h3>Connected DNA</h3>
+        <p style="margin-bottom:0;">Separated by culture, connected by one shared DNA: all five communities are protein curious. Protein isn't a diet phase to any of them — it's infrastructure for the life each one is building, whether that's strength, optimization, pleasure without tradeoffs, fuel between the cracks, or a body being renegotiated on its own terms. Oikos shows up wherever protein needs to fit a life, not interrupt it.</p>
+      </div>
+    </section>
+
+    <!-- ======================= 4. COMMUNITY DETAIL ======================= -->
+    <section class="screen" id="screen-community" aria-labelledby="community-heading">
+      <div class="screen-head">
+        <div class="eyebrow">Step 4 of 6</div>
+        <h2 id="community-heading">The Wellness Maxxers</h2>
+        <p class="dek">Full profile shown for Community 02. The other four communities follow the same structure in the completed report.</p>
+      </div>
+
+      <div class="bts-panel">
+        <div class="bts-title">Behind the scenes — Community profile</div>
+        <p>Claude Sonnet 5 wrote this profile — the name, the synthesized insight, the portrait language and Their World narrative — from 41 graduated observations across four evidence classes. Claude did not retrieve evidence and introduced no interest, behavior or affinity that isn't already backed by a source record. See How We Know for the underlying sources.</p>
+      </div>
+
+      <div class="card">
+        <p class="synth-statement">I'm always looking for the next small upgrade — the thing that makes me feel better, perform better, or live better. My wellness isn't a vibe, it's a system: I see it on social on Sunday, test it Monday morning, and if the data says it works, it's part of the routine for good.</p>
+        <p class="field-hint" style="margin-top:-6px;">Synthesized insight — a strategic interpretation of the pattern, not a verbatim quote.</p>
+      </div>
+
+      <div class="card">
+        <h3>Interests</h3>
+        <div class="interest-groups">
+          <div>
+            <div class="group-label">Brand-adjacent</div>
+            <div><span class="lozenge">Protein</span></div>
+            <div><span class="lozenge">Greek yogurt</span></div>
+            <div><span class="lozenge">Triple Zero</span></div>
+            <div><span class="lozenge">Functional foods</span></div>
+            <div><span class="lozenge">Breakfast</span></div>
+          </div>
+          <div>
+            <div class="group-label">Lifestyle</div>
+            <div><span class="lozenge">Hot Pilates</span></div>
+            <div><span class="lozenge">Wearables</span></div>
+            <div><span class="lozenge">Supplements</span></div>
+            <div><span class="lozenge">Sleep optimization</span></div>
+            <div><span class="lozenge">Morning routines</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Behaviors</h3>
+        <ul class="behavior-list">
+          <li>Builds routines from social trends and tests the next hack almost immediately.</li>
+          <li>Tracks sleep, recovery and macros — and lets the data decide what stays in the routine.</li>
+          <li>Upgrades one variable at a time: same breakfast, better protein.</li>
+          <li>Treats the morning routine as a product — engineered, repeatable and proudly shared.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Social</h3>
+        <p class="evidence-strength-note">Ordered by evidence strength, not follower or view count (per HumanCoded's channel-ranking standard).</p>
+        <div class="channel-table-wrapper">
+          <table class="sim-table">
+            <thead><tr><th>Channel</th><th>Behavior observed</th></tr></thead>
+            <tbody>
+              <tr><td>YouTube</td><td>Morning-routine and "what I eat in a day" videos watched as system blueprints, corroborated across independent creators.</td></tr>
+              <tr><td>Open web</td><td>Sleep-optimization, supplement-stack and functional-food writeups treated as protocols to test, not content to browse.</td></tr>
+              <tr><td>Bluesky</td><td>Threads comparing wearable recovery scores and swapping what earned a permanent slot in the routine.</td></tr>
+              <tr><td>GDELT (news coverage)</td><td>Coverage of the wellness-optimization shift — protein-forward eating, sleep tech and functional foods going mainstream.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Their World — Brand Affinities</h3>
+        <p class="field-hint">Text-only by design — logos appear only when a platform contributed usable material and clearance permits it.</p>
+        <div class="affinity-cloud">
+          <span class="chip">Wearables &amp; recovery tech</span>
+          <span class="chip">Hot Pilates &amp; heated studios</span>
+          <span class="chip">Supplement stacks &amp; electrolytes</span>
+          <span class="chip">Sleep-optimization gear</span>
+          <span class="chip">Functional foods &amp; adaptogens</span>
+          <span class="chip">Morning-routine content</span>
+          <span class="chip">Protein-forward breakfast culture</span>
+          <span class="chip">Run clubs &amp; recovery days</span>
+          <span class="chip">Habit trackers &amp; streaks</span>
+          <span class="chip">Cold plunge &amp; sauna culture</span>
+        </div>
+        <h4 style="margin-top:var(--space-4);">Publications this community is likely to read</h4>
+        <ul class="pub-list">
+          <li>Well+Good</li>
+          <li>Women's Health</li>
+          <li>SELF</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Their World — Social Inspiration</h3>
+        <p class="field-hint">Drawn only from YouTube, the open web, and creator-archetype patterns for this evidence base — Reddit, TikTok and Instagram are excluded from Social Inspiration in this MVP.</p>
+        <div class="inspiration-grid">
+          <div class="inspiration-card">
+            <div class="src-class">YouTube</div>
+            <p><a href="#" class="src-link">"My 5-to-9 before my 9-to-5: the engineered morning"</a></p>
+            <p class="why">Why relevant: shows the routine-as-product behavior — every step chosen, tested and repeatable.</p>
+          </div>
+          <div class="inspiration-card">
+            <div class="src-class">YouTube</div>
+            <p><a href="#" class="src-link">"I tracked my sleep for 90 days — here's what stayed"</a></p>
+            <p class="why">Why relevant: demonstrates the test-then-keep loop this community runs on every new habit.</p>
+          </div>
+          <div class="inspiration-card">
+            <div class="src-class">Open web</div>
+            <p><a href="#" class="src-link">"The breakfast upgrade ladder," The Upgrade Log</a></p>
+            <p class="why">Why relevant: articulates one-variable-at-a-time optimization — same meal, better inputs.</p>
+          </div>
+          <div class="inspiration-card">
+            <div class="src-class">Creator archetype</div>
+            <p>The Protocol Optimizer (an invented archetype, not a real creator)</p>
+            <p class="why">Why relevant: exemplifies the systems-not-vibes voice this community uses about its own wellness.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 5. HOW WE KNOW ======================= -->
+    <section class="screen" id="screen-howweknow" aria-labelledby="hwk-heading">
+      <div class="screen-head">
+        <div class="eyebrow">Step 5 of 6</div>
+        <h2 id="hwk-heading">How We Know — The Wellness Maxxers</h2>
+        <p class="dek">Every interest and behavior traces back to source records. Expand any statement to see what it rests on.</p>
+      </div>
+
+      <div class="bts-panel">
+        <div class="bts-title">Behind the scenes — evidence chain</div>
+        <p>Every displayed claim carries this chain of custody, end to end. Nothing here is generated fresh at display time — the chain is built during processing and simply rendered here.</p>
+      </div>
+
+      <div class="evidence-chain" role="list" aria-label="Evidence chain from source to displayed claim">
+        <div class="chain-step" role="listitem"><div class="chain-num">01</div><h4>Source record</h4><p>Our own fetch of an admissible original page or dataset.</p></div>
+        <div class="chain-arrow" aria-hidden="true">&#8594;</div>
+        <div class="chain-step" role="listitem"><div class="chain-num">02</div><h4>Observation</h4><p>An atomic, attributable fact extracted by GPT-5.6.</p></div>
+        <div class="chain-arrow" aria-hidden="true">&#8594;</div>
+        <div class="chain-step" role="listitem"><div class="chain-num">03</div><h4>Pattern</h4><p>A recurring cluster across independent observations.</p></div>
+        <div class="chain-arrow" aria-hidden="true">&#8594;</div>
+        <div class="chain-step" role="listitem"><div class="chain-num">04</div><h4>Micro-community</h4><p>A graduated, separation-tested pattern.</p></div>
+        <div class="chain-arrow" aria-hidden="true">&#8594;</div>
+        <div class="chain-step" role="listitem"><div class="chain-num">05</div><h4>Brand connection</h4><p>Why the pattern matters to Oikos specifically.</p></div>
+        <div class="chain-arrow" aria-hidden="true">&#8594;</div>
+        <div class="chain-step" role="listitem"><div class="chain-num">06</div><h4>Displayed claim</h4><p>The sentence you see on the profile page.</p></div>
+      </div>
+
+      <div class="card">
+        <h3>Interests</h3>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — brand-adjacent</div>
+          <p class="claim-text">Protein is treated as a daily system input, not a diet phase — it has a permanent slot in the routine.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Protein as infrastructure, not intervention</a></div><div>Routine &amp; Ritual</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-22</div><div>"daily protein target routine"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The maintenance macro</a></div><div>The Protein Report</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-18</div><div>"protein maintenance not cutting"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Daily protein tracking, thread analysis</a></div><div>Bluesky (AT Protocol)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-11</div><div>"daily protein target thread"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Community survey: wellness values in 2026</a></div><div>General Social Survey (GSS)</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-15</div><div>"health optimization values series"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Protein intake and health behaviors, survey update</a></div><div>CDC BRFSS</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-03</div><div>"protein intake health survey"</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — brand-adjacent</div>
+          <p class="claim-text">Greek yogurt is the default protein vehicle at breakfast — the base layer the rest of the stack builds on.</p>
+          <details class="sources-disclosure"><summary>Show sources (6)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The breakfast base layer</a></div><div>The Upgrade Log</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-20</div><div>"greek yogurt protein breakfast bowl"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">What 40g at breakfast actually looks like</a></div><div>YouTube</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-18</div><div>"high protein breakfast yogurt video"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The yogurt bowl taxonomy</a></div><div>Routine &amp; Ritual</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-13</div><div>"yogurt bowl builds"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Greek yogurt attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-06</div><div>"greek yogurt attention trend"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">At-home breakfast spend by region</a></div><div>BEA Regional PCE</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-09</div><div>"breakfast dairy spend regional"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Household food-at-home patterns, supplement</a></div><div>Census ACS / CPS supplement</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-02</div><div>"food at home household survey"</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — brand-adjacent</div>
+          <p class="claim-text">Zero-sugar, high-protein formats are compared spec-by-spec, the way this community compares gear.</p>
+          <details class="sources-disclosure"><summary>Show sources (4)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Reading the label like a spec sheet</a></div><div>The Recovery Brief</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-21</div><div>"zero sugar high protein yogurt compare"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Label math: comparing the zero-sugar shelf</a></div><div>The Upgrade Log</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-14</div><div>"zero sugar yogurt label compare"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Zero-sugar yogurt attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-16</div><div>"zero sugar yogurt attention trend"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">News coverage of the zero-sugar dairy race</a></div><div>GDELT news index</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-08</div><div>"zero sugar dairy coverage"</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — brand-adjacent</div>
+          <p class="claim-text">Functional foods are auditioned one at a time and keep their place only if they earn it.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The one-in, one-out pantry</a></div><div>Routine &amp; Ritual</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-23</div><div>"functional food rotation test"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Ninety-day trials, kitchen edition</a></div><div>Signal &amp; Streak</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-19</div><div>"functional food 90 day trial"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Does it actually do anything? Thread analysis</a></div><div>Bluesky (AT Protocol)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-15</div><div>"functional food skeptic thread"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">News coverage of the functional-food shelf</a></div><div>GDELT news index</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-12</div><div>"functional foods mainstream coverage"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Functional-food attention signal, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-05</div><div>"functional food attention trend"</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — brand-adjacent</div>
+          <p class="claim-text">Breakfast is the most engineered meal of the day — fixed, repeatable and deliberately optimized.</p>
+          <details class="sources-disclosure"><summary>Show sources (4)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Same breakfast, 212 days running</a></div><div>The Optimized Hour</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-17</div><div>"same breakfast every day routine"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The fixed-breakfast experiment</a></div><div>The Recovery Brief</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-13</div><div>"same breakfast experiment"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Breakfast content, ranked by protein</a></div><div>YouTube</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-05</div><div>"protein breakfast ideas video"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Time-use patterns for weekday mornings</a></div><div>BLS American Time Use Survey</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-07</div><div>"weekday morning meal time use"</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — lifestyle</div>
+          <p class="claim-text">Hot Pilates anchors the weekly schedule — the class is an appointment, not an option.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The 6am waitlist</a></div><div>The Recovery Brief</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-14</div><div>"hot pilates waitlist booking"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Why the heated studio won</a></div><div>Routine &amp; Ritual</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-12</div><div>"hot pilates studio growth"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Class-booking behavior, thread analysis</a></div><div>Bluesky (AT Protocol)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-08</div><div>"pilates class booking thread"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Boutique-fitness spend by region</a></div><div>BEA Regional PCE</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-03</div><div>"boutique fitness spend regional"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Fitness participation, time-use update</a></div><div>BLS American Time Use Survey</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-09</div><div>"fitness class participation time use"</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — lifestyle</div>
+          <p class="claim-text">Wearable data is social currency — recovery scores get compared, not just collected.</p>
+          <details class="sources-disclosure"><summary>Show sources (6)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Comparing recovery scores, thread analysis</a></div><div>Bluesky (AT Protocol)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-13</div><div>"recovery score comparison thread"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">My watch says I'm not recovered</a></div><div>The Optimized Hour</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-11</div><div>"recovery score conversation"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Sharing the morning readiness score</a></div><div>Signal &amp; Streak</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-09</div><div>"readiness score sharing"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Wearables attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-04</div><div>"wearable device attention trend"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Quantified-self check-in, thread analysis</a></div><div>Hacker News</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-02</div><div>"quantified self wearable thread"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Wearable-device spend by region</a></div><div>BEA Regional PCE</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-05</div><div>"wearable device spend regional"</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — lifestyle</div>
+          <p class="claim-text">Supplement stacks are versioned like software — v2, v3, what got dropped and why.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">My stack, annotated</a></div><div>The Upgrade Log</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-11</div><div>"supplement stack version update"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">What I cut from my stack this quarter</a></div><div>The Recovery Brief</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-09</div><div>"supplement stack cut list"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Stack audits, thread analysis</a></div><div>Bluesky (AT Protocol)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-06</div><div>"supplement stack audit thread"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Supplement attention signal, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-10</div><div>"supplement stack attention trend"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Supplement spend, ZIP-level</a></div><div>IRS SOI ZIP Income (reference dataset)</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-01</div><div>"supplement spend by zip"</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — lifestyle</div>
+          <p class="claim-text">Sleep is treated as the master metric — the number the rest of the system answers to.</p>
+          <details class="sources-disclosure"><summary>Show sources (4)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Everything is downstream of sleep</a></div><div>The Optimized Hour</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-08</div><div>"sleep optimization master metric"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Protecting the sleep window</a></div><div>Routine &amp; Ritual</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-06</div><div>"sleep window routine"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Community survey: sleep priorities in 2026</a></div><div>General Social Survey (GSS)</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-07</div><div>"sleep priority values series"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Sleep duration and health behaviors, survey update</a></div><div>CDC BRFSS</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-02</div><div>"sleep duration health survey"</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — lifestyle</div>
+          <p class="claim-text">The morning routine is the flagship product — engineered, repeatable and proudly shared.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">My 5-to-9 before my 9-to-5: the engineered morning</a></div><div>YouTube</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-06</div><div>"morning routine engineered video"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The routine reveal</a></div><div>The Upgrade Log</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-05</div><div>"morning routine reveal"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Why routine content took over the feed</a></div><div>Routine &amp; Ritual</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-02</div><div>"morning routine content trend"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">5-to-9 attention signal, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-03</div><div>"five to nine routine trend"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Time-use patterns for early mornings</a></div><div>BLS American Time Use Survey</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-01</div><div>"early morning time use"</div></div>
+            </div>
+          </details>
+        </div>
+
+        <h3 style="margin-top:var(--space-6);">Behaviors</h3>
+
+        <div class="claim-block">
+          <div class="claim-kind">Behavior</div>
+          <p class="claim-text">Builds routines from social trends and tests the next hack almost immediately.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Saw it Sunday, tried it Monday</a></div><div>Signal &amp; Streak</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-22</div><div>"wellness trend tried immediately"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">From feed to fridge in 48 hours</a></div><div>The Optimized Hour</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-18</div><div>"tried viral wellness trend"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">What the algorithm prescribed this week</a></div><div>Routine &amp; Ritual</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-15</div><div>"viral wellness hack test"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Trend-to-trial lag, thread analysis</a></div><div>Bluesky (AT Protocol)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-20</div><div>"tried the viral routine thread"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Wellness-trend attention spikes, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-08</div><div>"wellness trend attention spikes"</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Behavior</div>
+          <p class="claim-text">Tracks sleep, recovery and macros — and lets the data decide what stays in the routine.</p>
+          <details class="sources-disclosure"><summary>Show sources (4)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The quantified kitchen</a></div><div>The Upgrade Log</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-19</div><div>"tracking macros recovery data routine"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The spreadsheet that runs my kitchen</a></div><div>Signal &amp; Streak</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-16</div><div>"macro tracking spreadsheet"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Tracking-app routines, thread analysis</a></div><div>Hacker News</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-10</div><div>"food tracking app thread"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Discretionary wellness spend, ZIP-level</a></div><div>IRS SOI ZIP Income (reference dataset)</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-01</div><div>"discretionary wellness spend by zip"</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Behavior</div>
+          <p class="claim-text">Upgrades one variable at a time: same breakfast, better protein.</p>
+          <details class="sources-disclosure"><summary>Show sources (6)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">One-variable mornings</a></div><div>The Optimized Hour</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-14</div><div>"upgrade breakfast one change"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Changelog: my breakfast, v4</a></div><div>The Upgrade Log</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-11</div><div>"breakfast changelog upgrade"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Swap the protein, keep the ritual</a></div><div>The Protein Report</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-09</div><div>"protein swap breakfast"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">A/B testing my mornings</a></div><div>YouTube</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-07</div><div>"morning routine ab test video"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">High-protein breakfast attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-12</div><div>"high protein breakfast attention trend"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Food-at-home spend by region</a></div><div>BEA Regional PCE</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-02</div><div>"food at home spend regional"</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Behavior</div>
+          <p class="claim-text">Treats the morning routine as a product — engineered, repeatable and proudly shared.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">I tracked my sleep for 90 days — here's what stayed</a></div><div>YouTube</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-09</div><div>"sleep tracking routine video"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Filming the 5am hour</a></div><div>Signal &amp; Streak</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-08</div><div>"filming morning routine"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Routine reveals, thread analysis</a></div><div>Bluesky (AT Protocol)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-05</div><div>"morning routine share thread"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The morning-routine economy</a></div><div>GDELT news index</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-03</div><div>"morning routine economy coverage"</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Routine-content attention signal, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-04</div><div>"morning routine attention trend"</div></div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 6. EXPORT ======================= -->
+    <section class="screen" id="screen-export" aria-labelledby="export-heading">
+      <div class="screen-head">
+        <div class="eyebrow">Step 6 of 6</div>
+        <h2 id="export-heading">Export the report</h2>
+        <p class="dek">A five-community project produces a twelve-page report — presentation-ready PDF and an editable PowerPoint, sharing the same structure and content.</p>
+      </div>
+
+      <div class="bts-panel">
+        <div class="bts-title">Behind the scenes — release gate</div>
+        <p><strong>D5 — URL re-verification at assembly time:</strong> every cited source is re-checked (HTTP status + title match) before export is released. Dead links degrade to "source recorded on [date]" rather than a broken promise.</p>
+        <p style="margin-bottom:0;"><strong>D6 — release audit gate</strong> (GPT-5.6, machine-readable pass/fail written into the report object):</p>
+        <ul class="audit-check-list">
+          <li><span>Unsupported claims</span><span class="pass-badge">0 flagged — pass</span></li>
+          <li><span>Broken source links</span><span class="pass-badge">0 of 69 — pass</span></li>
+          <li><span>Invalid counts (10 interests / 4 behaviors / 4 channels)</span><span class="pass-badge">pass</span></li>
+          <li><span>Sensitive-trait review</span><span class="pass-badge">no flags — pass</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Report pages (12)</h3>
+        <ol class="export-page-list">
+          <li>Project Brief</li>
+          <li>Micro-Community Summary + Connected DNA</li>
+          <li>Community 01 — Profile + Their World (The Strong Girl Internet)</li>
+          <li>Community 01 — How We Know</li>
+          <li>Community 02 — Profile + Their World (The Wellness Maxxers)</li>
+          <li>Community 02 — How We Know</li>
+          <li>Community 03 — Profile + Their World (The Little Treat Club)</li>
+          <li>Community 03 — How We Know</li>
+          <li>Community 04 — Profile + Their World (The Hot Mess Express)</li>
+          <li>Community 04 — How We Know</li>
+          <li>Community 05 — Profile + Their World (The Menopause Mavens)</li>
+          <li>Community 05 — How We Know</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>Format parity</h3>
+        <div class="format-badges">
+          <div class="format-badge">Presentation-ready PDF</div>
+          <div class="format-badge">Editable PowerPoint</div>
+          <div class="format-badge">Interactive web results</div>
+        </div>
+        <p class="field-hint">All three carry the same 8 pages and the same content, built from one shared report object and a locked 16:9 geometry.</p>
+        <div class="action-row">
+          <button type="button" class="btn btn-primary" id="download-pdf-btn">Download PDF</button>
+          <button type="button" class="btn btn-secondary" id="download-pptx-btn">Download PowerPoint</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Export preview</h3>
+        <div class="export-mock-canvas">
+          <div>
+            <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; opacity:0.75;">Community 02 — Profile + Their World</div>
+            <h3 style="color:var(--text-onnavy); font-size:1.6rem; margin:6px 0;">The Wellness Maxxers</h3>
+            <p style="color:var(--text-onnavy); opacity:0.85; max-width:60ch;">Open space above the artifact is left for a client headline and subhead.</p>
+          </div>
+          <div class="signature">Powered by HumanCoded</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="modal-overlay hidden" id="validation-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <h3 id="modal-title">A few things are still missing</h3>
+      <p>Before HumanCoded can begin exploring, we need:</p>
+      <ul id="modal-missing-list"></ul>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="modal-close-btn">Close</button>
+        <button type="button" class="btn btn-primary" id="modal-return-btn">Return to field</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <p class="footnote">Illustrative simulation with mock evidence — not affiliated with or endorsed by Oikos or Danone. This simulator renders type in Manrope where it is installed on your system, falling back to your platform's default sans-serif. Manrope is not bundled in this file.</p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var root = document.getElementById("sim-root");
+
+  /* ---------- Behind-the-scenes toggle (persists across navigation) ---------- */
+  var bts = false;
+  try { bts = localStorage.getItem("explore-sim-bts") === "on"; } catch (e) { bts = false; }
+  var btsToggle = document.getElementById("bts-toggle");
+
+  function applyBts() {
+    document.body.classList.toggle("bts-on", bts);
+    btsToggle.setAttribute("aria-checked", bts ? "true" : "false");
+  }
+  btsToggle.addEventListener("click", function () {
+    bts = !bts;
+    try { localStorage.setItem("explore-sim-bts", bts ? "on" : "off"); } catch (e) {}
+    applyBts();
+  });
+  applyBts();
+
+  /* ---------- Step rail navigation ---------- */
+  var steps = ["intake", "processing", "results", "community", "howweknow", "export"];
+  var railButtons = Array.prototype.slice.call(document.querySelectorAll(".step-rail button"));
+
+  function goToStep(name) {
+    steps.forEach(function (s) {
+      var el = document.getElementById("screen-" + s);
+      if (el) el.classList.toggle("is-active", s === name);
+    });
+    railButtons.forEach(function (b) {
+      if (b.getAttribute("data-step") === name) {
+        b.setAttribute("aria-current", "step");
+      } else {
+        b.removeAttribute("aria-current");
+      }
+    });
+    if (name === "processing" && !timerStarted) {
+      timerStarted = true;
+      startTimer();
+    }
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  railButtons.forEach(function (b) {
+    b.addEventListener("click", function () { goToStep(b.getAttribute("data-step")); });
+  });
+  Array.prototype.slice.call(document.querySelectorAll("[data-goto]")).forEach(function (b) {
+    b.addEventListener("click", function () { goToStep(b.getAttribute("data-goto")); });
+  });
+
+  /* ---------- Toast ---------- */
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.remove("hidden");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.add("hidden"); }, 3200);
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll("a.src-link")).forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      showToast("Simulated source — not a live link. In the live product this opens the original page.");
+    });
+  });
+
+  /* ---------- Intake: word counter ---------- */
+  var curiosityField = document.getElementById("field-curiosity");
+  var wordCounter = document.getElementById("word-counter");
+  function countWords() {
+    var text = curiosityField.value.trim();
+    var n = text.length ? text.split(/\s+/).filter(Boolean).length : 0;
+    wordCounter.textContent = n + " of 8 words";
+    wordCounter.classList.toggle("ok", n >= 8);
+    return n;
+  }
+  curiosityField.addEventListener("input", countWords);
+  countWords();
+
+  /* ---------- Intake: file upload feedback ---------- */
+  var uploadField = document.getElementById("field-upload");
+  uploadField.addEventListener("change", function () {
+    if (uploadField.files.length) {
+      showToast(uploadField.files.length + " file(s) selected (kept locally in this simulator only).");
+    }
+  });
+
+  /* ---------- Intake: validation + Explore ---------- */
+  var modal = document.getElementById("validation-modal");
+  var modalList = document.getElementById("modal-missing-list");
+  var firstMissingFieldEl = null;
+
+  function getMissing() {
+    var missing = [];
+    var brandVal = document.getElementById("field-brand").value.trim();
+    if (!brandVal) missing.push({ id: "field-brand", label: "Brand — tell us what we're exploring" });
+
+    var wc = countWords();
+    if (wc < 8) missing.push({ id: "field-curiosity", label: "What you're curious about — needs at least eight words (currently " + wc + ")" });
+
+    var marketChecked = document.querySelectorAll(".market-checkbox:checked").length > 0;
+    var marketOpen = document.getElementById("field-market-open").value.trim().length > 0;
+    if (!marketChecked && !marketOpen) missing.push({ id: "field-market-open", label: "Where we should focus — select a market or describe one" });
+
+    return missing;
+  }
+
+  document.getElementById("explore-btn").addEventListener("click", function () {
+    var missing = getMissing();
+    if (missing.length) {
+      modalList.innerHTML = "";
+      missing.forEach(function (m) {
+        var li = document.createElement("li");
+        li.textContent = m.label;
+        modalList.appendChild(li);
+      });
+      firstMissingFieldEl = document.getElementById(missing[0].id);
+      modal.classList.remove("hidden");
+      document.getElementById("modal-return-btn").focus();
+      return;
+    }
+    goToStep("processing");
+  });
+
+  document.getElementById("modal-close-btn").addEventListener("click", function () {
+    modal.classList.add("hidden");
+  });
+  document.getElementById("modal-return-btn").addEventListener("click", function () {
+    modal.classList.add("hidden");
+    if (firstMissingFieldEl) firstMissingFieldEl.focus();
+  });
+  modal.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { modal.classList.add("hidden"); }
+  });
+
+  /* ---------- Intake: Download Project Brief ---------- */
+  document.getElementById("download-brief-btn").addEventListener("click", function () {
+    var lines = [];
+    lines.push("HumanCoded eXplore — Project Brief (simulated)");
+    lines.push("");
+    lines.push("Brand: " + document.getElementById("field-brand").value.trim());
+    lines.push("Brand URL: " + document.getElementById("field-brand-url").value.trim());
+    lines.push("");
+    lines.push("Curiosity:");
+    lines.push(curiosityField.value.trim());
+    lines.push("");
+    var markets = Array.prototype.slice.call(document.querySelectorAll(".market-checkbox:checked")).map(function (c) { return c.value; });
+    lines.push("Market focus: " + (markets.join(", ") || "—"));
+    var marketOpenVal = document.getElementById("field-market-open").value.trim();
+    if (marketOpenVal) lines.push("Additional focus notes: " + marketOpenVal);
+    var blob = new Blob([lines.join("\n")], { type: "text/plain" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "oikos-project-brief.txt";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  });
+
+  /* ---------- Export: mock downloads ---------- */
+  document.getElementById("download-pdf-btn").addEventListener("click", function () {
+    showToast("Simulated export — no PDF is generated in this flow simulator.");
+  });
+  document.getElementById("download-pptx-btn").addEventListener("click", function () {
+    showToast("Simulated export — no PowerPoint file is generated in this flow simulator.");
+  });
+
+  /* ---------- Processing: notification mock ---------- */
+  var notifyCheckbox = document.getElementById("notify-checkbox");
+  var notifyEmail = document.getElementById("notify-email");
+  notifyCheckbox.addEventListener("change", function () {
+    notifyEmail.disabled = !notifyCheckbox.checked;
+  });
+
+  /* ---------- Processing: 8-stage timer ---------- */
+  var STAGES = [
+    {
+      name: "Understanding the assignment",
+      blurb: "Reading the Brand URL, curiosity statement and practical considerations to build a working brief.",
+      evidence: "Assignment intake — no external evidence yet.",
+      model: "GPT-5.6 (intake normalization)",
+      discovery: [], evidenceApis: [], reference: []
+    },
+    {
+      name: "Planning the exploration",
+      blurb: "Turning the brief into a research plan and expanding it into concrete search queries.",
+      evidence: "Planning queries across Behavior, Conversation, Identity and Future signals.",
+      model: "GPT-5.6 (research planning, query expansion)",
+      discovery: [], evidenceApis: [], reference: []
+    },
+    {
+      name: "Finding relevant sources",
+      blurb: "Using discovery search to surface candidate URLs, then fetching and gathering evidence ourselves from admissible sources.",
+      evidence: "Behavior, Conversation, Identity and Future signals — discovery followed by our own fetch.",
+      model: "GPT-5.6 (tool orchestration)",
+      discovery: ["Google Search Grounding", "Brave Search"],
+      evidenceApis: ["Open web fetch", "YouTube Data API", "Bluesky / AT Protocol", "GDELT", "Stack Exchange", "Hacker News", "Wikimedia Pageviews", "Census API", "BLS API", "CDC BRFSS", "BEA regional PCE", "GSS", "Pew Research", "Polymarket"],
+      reference: ["NEA SPPA", "IMLS Public Libraries Survey", "IRS SOI ZIP income"]
+    },
+    {
+      name: "Extracting observations",
+      blurb: "Pulling atomic, attributable observations out of every fetched source and resolving duplicate or conflicting records.",
+      evidence: "Behavior, Conversation, Identity and Future signals — extraction from already-fetched material.",
+      model: "GPT-5.6 (extraction, entity resolution)",
+      discovery: [], evidenceApis: ["Open web fetch", "YouTube Data API", "Bluesky / AT Protocol", "GDELT", "Stack Exchange", "Hacker News"], reference: []
+    },
+    {
+      name: "Identifying recurring patterns",
+      blurb: "Representing observations as embeddings and grouping them into candidate clusters.",
+      evidence: "Cross-class pattern detection over Behavior, Conversation and Identity signals.",
+      model: "text-embedding-3-large + deterministic clustering (no model)",
+      discovery: [], evidenceApis: [], reference: ["NEA SPPA", "IMLS Public Libraries Survey", "IRS SOI ZIP income"]
+    },
+    {
+      name: "Testing community separation",
+      blurb: "Counting independent sources per cluster, checking distinguishability from the nearest neighbor, and re-running against evidence perturbations.",
+      evidence: "Graduation checks — deterministic, no new evidence class introduced.",
+      model: "Deterministic code (stability testing, source counting, date/geo filters)",
+      discovery: [], evidenceApis: [], reference: []
+    },
+    {
+      name: "Validating the findings",
+      blurb: "Claude synthesizes names, first-person insight statements and portraits from graduated evidence only; the release audit then checks every claim against its sources.",
+      evidence: "No new evidence gathered — synthesis and audit run over already-graduated material.",
+      model: "Claude Sonnet 5 (synthesis only), then GPT-5.6 (release audit gate, D6)",
+      discovery: [], evidenceApis: [], reference: []
+    },
+    {
+      name: "Preparing the report",
+      blurb: "Re-verifying every displayed URL, assembling the report object, and rendering the web, PDF and PowerPoint outputs from the same data.",
+      evidence: "D5 URL re-verification (HTTP check + title match) across all cited sources.",
+      model: "Deterministic assembly + GPT-5.6 (final report object)",
+      discovery: [], evidenceApis: [], reference: []
+    }
+  ];
+
+  var STAGE_MS = 2000;
+  var TOTAL_MS = STAGES.length * STAGE_MS;
+  var elapsedMs = 0;
+  var stageIdx = 0;
+  var playing = false;
+  var timerHandle = null;
+  var timerStarted = false;
+
+  var stageTrackEl = document.getElementById("stage-track");
+  STAGES.forEach(function (st, i) {
+    var item = document.createElement("div");
+    item.className = "stage-item";
+    item.id = "stage-item-" + i;
+    item.innerHTML = '<div class="dot"></div><div><h4>' + (i + 1) + ". " + st.name + '</h4><p>' + st.blurb + "</p></div>";
+    stageTrackEl.appendChild(item);
+  });
+
+  var elapsedValueEl = document.getElementById("elapsed-value");
+  var remainingValueEl = document.getElementById("remaining-value");
+  var progressFillEl = document.getElementById("progress-fill");
+  var runStatusEl = document.getElementById("run-status");
+  var currentEvidenceTextEl = document.getElementById("current-evidence-text");
+  var playPauseBtn = document.getElementById("play-pause-btn");
+  var btsModelEl = document.getElementById("bts-model");
+  var btsDiscoveryEl = document.getElementById("bts-discovery");
+  var btsEvidenceApisEl = document.getElementById("bts-evidence-apis");
+  var btsReferenceEl = document.getElementById("bts-reference");
+
+  function fmt(ms) {
+    var totalSec = Math.max(0, Math.round(ms / 1000));
+    var m = Math.floor(totalSec / 60);
+    var s = totalSec % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  function tagList(arr, cls) {
+    if (!arr.length) return "<span style=\"color:var(--text-tertiary);\">none at this stage</span>";
+    return arr.map(function (a) { return '<span class="api-tag ' + (cls || "") + '">' + a + "</span>"; }).join(" ");
+  }
+
+  function renderStage() {
+    var st = STAGES[stageIdx];
+    Array.prototype.slice.call(document.querySelectorAll(".stage-item")).forEach(function (el, i) {
+      el.classList.toggle("active", i === stageIdx);
+      el.classList.toggle("done", i < stageIdx);
+    });
+    currentEvidenceTextEl.textContent = st.evidence;
+    btsModelEl.textContent = st.model;
+    btsDiscoveryEl.innerHTML = tagList(st.discovery, "discovery");
+    btsEvidenceApisEl.innerHTML = tagList(st.evidenceApis, "");
+    btsReferenceEl.innerHTML = tagList(st.reference, "reference");
+  }
+
+  function updateDisplay() {
+    elapsedValueEl.textContent = fmt(elapsedMs);
+    remainingValueEl.textContent = fmt(Math.max(0, TOTAL_MS - elapsedMs));
+    progressFillEl.style.width = Math.min(100, (elapsedMs / TOTAL_MS) * 100) + "%";
+  }
+
+  function tick() {
+    elapsedMs += 100;
+    var newStageIdx = Math.min(STAGES.length - 1, Math.floor(elapsedMs / STAGE_MS));
+    if (newStageIdx !== stageIdx) {
+      stageIdx = newStageIdx;
+      renderStage();
+    }
+    if (elapsedMs >= TOTAL_MS) {
+      elapsedMs = TOTAL_MS;
+      pauseTimer();
+      runStatusEl.textContent = "Complete";
+      playPauseBtn.disabled = true;
+    }
+    updateDisplay();
+  }
+
+  function startTimer() {
+    if (playing) return;
+    if (elapsedMs >= TOTAL_MS) return;
+    playing = true;
+    playPauseBtn.textContent = "Pause";
+    runStatusEl.textContent = "Running";
+    timerHandle = setInterval(tick, 100);
+  }
+  function pauseTimer() {
+    playing = false;
+    playPauseBtn.textContent = "Play";
+    if (elapsedMs < TOTAL_MS) runStatusEl.textContent = "Paused";
+    if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+  }
+  playPauseBtn.addEventListener("click", function () {
+    if (playing) pauseTimer(); else startTimer();
+  });
+
+  renderStage();
+  updateDisplay();
+})();
+</script>
