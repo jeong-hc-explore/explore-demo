@@ -616,6 +616,22 @@
 
   .hidden { display: none !important; }
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+
+  /* ============ Community switcher ============ */
+  .community-switcher { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-5); }
+  .community-pill {
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.82rem;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .community-pill:hover { border-color: var(--accent-primary); color: var(--text-primary); }
+  .community-pill.is-active { background: var(--accent-primary); border-color: var(--accent-primary); color: var(--text-oncobalt); }
 </style>
 
 <div class="sim-root" id="sim-root">
@@ -830,38 +846,38 @@
       <div class="community-grid">
         <div class="community-card">
           <div class="order-tag">Community 01</div>
-          <h3>The Strong Girl Internet</h3>
+          <h3>Strong Girl Energy</h3>
           <p class="synth-teaser">Protein is part of their identity — but strength is about feeling capable, not looking a certain way.</p>
           <div><span class="lozenge">Strength training</span><span class="lozenge">High-protein recipes</span><span class="lozenge">Gym culture</span></div>
-          <button type="button" class="btn btn-secondary" data-goto="community">Open Their World</button>
+          <button type="button" class="btn btn-secondary" data-goto="community" data-community="0">Open Their World</button>
         </div>
         <div class="community-card">
           <div class="order-tag">Community 02</div>
           <h3>The Wellness Maxxers</h3>
           <p class="synth-teaser">They are always looking for the next small upgrade that makes them feel better, perform better or live better.</p>
           <div><span class="lozenge">Sleep optimization</span><span class="lozenge">Wearables</span><span class="lozenge">Functional foods</span></div>
-          <button type="button" class="btn btn-secondary" data-goto="community">Open Their World</button>
+          <button type="button" class="btn btn-secondary" data-goto="community" data-community="1">Open Their World</button>
         </div>
         <div class="community-card">
           <div class="order-tag">Community 03</div>
           <h3>The Little Treat Club</h3>
           <p class="synth-teaser">They refuse the tradeoff between "good for me" and "actually delicious." The treat is the point.</p>
           <div><span class="lozenge">Little-treat culture</span><span class="lozenge">Food TikTok</span><span class="lozenge">Dessert hunting</span></div>
-          <button type="button" class="btn btn-secondary" data-goto="community">Open Their World</button>
+          <button type="button" class="btn btn-secondary" data-goto="community" data-community="2">Open Their World</button>
         </div>
         <div class="community-card">
           <div class="order-tag">Community 04</div>
           <h3>The Hot Mess Express</h3>
           <p class="synth-teaser">Their lives are full. They don't want a perfect wellness routine — they want fuel that works in the cracks.</p>
           <div><span class="lozenge">Grab-and-go snacks</span><span class="lozenge">Commute culture</span><span class="lozenge">Side hustles</span></div>
-          <button type="button" class="btn btn-secondary" data-goto="community">Open Their World</button>
+          <button type="button" class="btn btn-secondary" data-goto="community" data-community="3">Open Their World</button>
         </div>
         <div class="community-card">
           <div class="order-tag">Community 05</div>
           <h3>The Menopause Mavens</h3>
           <p class="synth-teaser">They are rewriting the rules for a changing body — with strength, energy and confidence as the goal.</p>
           <div><span class="lozenge">Hormone wellness</span><span class="lozenge">Strength training</span><span class="lozenge">Longevity</span></div>
-          <button type="button" class="btn btn-secondary" data-goto="community">Open Their World</button>
+          <button type="button" class="btn btn-secondary" data-goto="community" data-community="4">Open Their World</button>
         </div>
       </div>
 
@@ -876,14 +892,129 @@
       <div class="screen-head">
         <div class="eyebrow">Step 4 of 6</div>
         <h2 id="community-heading">The Wellness Maxxers</h2>
-        <p class="dek">Full profile shown for Community 02. The other four communities follow the same structure in the completed report.</p>
+        <p class="dek" id="community-dek">Full profile shown for Community 02. Use the community picker or the results page to view the others.</p>
       </div>
 
+      <div class="community-switcher" role="group" aria-label="Select a community">
+        <button type="button" class="community-pill" data-community-pill="0">01 · Strong Girl Energy</button>
+        <button type="button" class="community-pill" data-community-pill="1">02 · The Wellness Maxxers</button>
+        <button type="button" class="community-pill" data-community-pill="2">03 · The Little Treat Club</button>
+        <button type="button" class="community-pill" data-community-pill="3">04 · The Hot Mess Express</button>
+        <button type="button" class="community-pill" data-community-pill="4">05 · The Menopause Mavens</button>
+      </div>
       <div class="bts-panel">
         <div class="bts-title">Behind the scenes — Community profile</div>
         <p>Claude Sonnet 5 wrote this profile — the name, the synthesized insight, the portrait language and Their World narrative — from 41 graduated observations across four evidence classes. Claude did not retrieve evidence and introduced no interest, behavior or affinity that isn't already backed by a source record. See How We Know for the underlying sources.</p>
       </div>
 
+    <div class="community-panel" data-community="0">
+      <div class="card">
+        <p class="synth-statement">Strength is the whole point, not a smaller version of me. I follow programs because they work, I eat enough protein because my body needs it, and when a workout goes well I want people to know — not because I look a certain way, but because I did the thing.</p>
+        <p class="field-hint" style="margin-top:-6px;">Synthesized insight — a strategic interpretation of the pattern, not a verbatim quote.</p>
+      </div>
+
+      <div class="card">
+        <h3>Interests</h3>
+        <div class="interest-groups">
+          <div>
+            <div class="group-label">Brand-adjacent</div>
+            <div><span class="lozenge">Protein</span></div>
+            <div><span class="lozenge">Greek yogurt</span></div>
+            <div><span class="lozenge">Oikos Pro</span></div>
+            <div><span class="lozenge">Protein shakes</span></div>
+            <div><span class="lozenge">High-protein recipes</span></div>
+          </div>
+          <div>
+            <div class="group-label">Lifestyle</div>
+            <div><span class="lozenge">Strength training</span></div>
+            <div><span class="lozenge">Pilates</span></div>
+            <div><span class="lozenge">Running</span></div>
+            <div><span class="lozenge">Recovery</span></div>
+            <div><span class="lozenge">Gym culture</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Behaviors</h3>
+        <ul class="behavior-list">
+          <li>Makes strength training visibly social — posts PRs, tags training partners, treats the gym as a place to be seen showing up.</li>
+          <li>Saves “what I eat in a day” videos from approachable, non-intimidating lifters as meal templates, not entertainment.</li>
+          <li>Trades protein hacks and recipe swaps in group chats, turning one person's find into the group's new default.</li>
+          <li>Talks about strength in terms of what the body can do, pushing back when a comment reduces it to how the body looks.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Social</h3>
+        <p class="evidence-strength-note">Ordered by evidence strength, not follower or view count (per HumanCoded's channel-ranking standard).</p>
+        <div class="channel-table-wrapper">
+          <table class="sim-table">
+            <thead><tr><th>Channel</th><th>Behavior observed</th></tr></thead>
+            <tbody>
+              <tr><td>YouTube</td><td>Caroline Girvan–style strength programs followed week by week and logged in a training app, not just watched.</td></tr>
+              <tr><td>Reddit</td><td>r/xxfitness threads doing protein-per-meal math and comparing program results among women lifters.</td></tr>
+              <tr><td>TikTok</td><td>“What I eat in a day” from approachable women lifters, saved and screenshotted as meal templates.</td></tr>
+              <tr><td>Instagram</td><td>Gym-girl carousels pairing a PR video with a plain-language macro breakdown in the caption.</td></tr>
+              <tr><td>Open web</td><td>Strength-training guides for women read start to finish as programs to follow, not just inspiration.</td></tr>
+              <tr><td>GDELT (news coverage)</td><td>Coverage of the rise of women's strength training and the shift away from cardio-first fitness culture.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Their World — Brand Affinities</h3>
+        <p class="field-hint">Text-only by design — logos appear only when a platform contributed usable material and clearance permits it.</p>
+        <div class="affinity-cloud">
+          <span class="chip">Home-gym &amp; barbell culture</span>
+          <span class="chip">Protein-forward meal prep</span>
+          <span class="chip">Women's strength programs &amp; PRs</span>
+          <span class="chip">Approachable fitness creators</span>
+          <span class="chip">Recovery &amp; mobility routines</span>
+          <span class="chip">Gym-girl fit-checks</span>
+          <span class="chip">Running clubs &amp; 5Ks</span>
+          <span class="chip">Macro-tracking apps</span>
+          <span class="chip">Community lifting meetups</span>
+          <span class="chip">Capability-over-appearance messaging</span>
+        </div>
+        <h4 style="margin-top:var(--space-4);">Publications this community is likely to read</h4>
+        <ul class="pub-list">
+          <li>Women's Health</li>
+          <li>Self</li>
+          <li>Shape</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Their World — Social Inspiration</h3>
+        <p class="field-hint">Drawn from YouTube, TikTok, Instagram, Reddit and the open web for this evidence base — each item is tied to the source records behind this community.</p>
+        <div class="inspiration-grid">
+          <div class="inspiration-card">
+            <div class="src-class">YouTube</div>
+            <p><a href="#" class="src-link">Strength program, week 6: full session</a></p>
+            <p class="why">Why relevant: this community follows programs week over week, not single workouts.</p>
+          </div>
+          <div class="inspiration-card">
+            <div class="src-class">TikTok</div>
+            <p><a href="#" class="src-link">“What I eat in a day: training for a deadlift PR”</a></p>
+            <p class="why">Why relevant: meal templates from lifters they see as peers, not influencers.</p>
+          </div>
+          <div class="inspiration-card">
+            <div class="src-class">Reddit</div>
+            <p><a href="#" class="src-link">r/xxfitness thread: “Protein per meal, realistic version”</a></p>
+            <p class="why">Why relevant: peer-checked protein math in the community's own words.</p>
+          </div>
+          <div class="inspiration-card">
+            <div class="src-class">Instagram</div>
+            <p><a href="#" class="src-link">Gym-girl carousel: PR video + macro breakdown</a></p>
+            <p class="why">Why relevant: pairs the strength moment with the plain-language nutrition behind it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="community-panel hidden" data-community="1">
       <div class="card">
         <p class="synth-statement">I'm always looking for the next small upgrade — the thing that makes me feel better, perform better, or live better. My wellness isn't a vibe, it's a system: I see it on social on Sunday, test it Monday morning, and if the data says it works, it's part of the routine for good.</p>
         <p class="field-hint" style="margin-top:-6px;">Synthesized insight — a strategic interpretation of the pattern, not a verbatim quote.</p>
@@ -988,6 +1119,406 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <div class="community-panel hidden" data-community="2">
+      <div class="card">
+        <p class="synth-statement">The treat isn't a slip-up, it's the plan. I want it to be genuinely delicious and I want to feel good after — not one or the other, and I'm not interested in a version of ‘healthy’ that asks me to pretend I don't taste it.</p>
+        <p class="field-hint" style="margin-top:-6px;">Synthesized insight — a strategic interpretation of the pattern, not a verbatim quote.</p>
+      </div>
+
+      <div class="card">
+        <h3>Interests</h3>
+        <div class="interest-groups">
+          <div>
+            <div class="group-label">Brand-adjacent</div>
+            <div><span class="lozenge">Remix</span></div>
+            <div><span class="lozenge">Flavor</span></div>
+            <div><span class="lozenge">Chocolate</span></div>
+            <div><span class="lozenge">Mix-ins</span></div>
+            <div><span class="lozenge">Dessert</span></div>
+          </div>
+          <div>
+            <div class="group-label">Lifestyle</div>
+            <div><span class="lozenge">Food TikTok</span></div>
+            <div><span class="lozenge">Little-treat culture</span></div>
+            <div><span class="lozenge">Dessert hunting</span></div>
+            <div><span class="lozenge">Girl dinners</span></div>
+            <div><span class="lozenge">Late-night snacking</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Behaviors</h3>
+        <ul class="behavior-list">
+          <li>Treats snacking as culture, not cheating — refuses guilt language in captions and comments.</li>
+          <li>Ranks flavors publicly, building informal tier lists that other people vote on and remix.</li>
+          <li>Shares taste-test verdicts in short, specific reviews rather than generic praise.</li>
+          <li>Turns an everyday snack into content — the “unboxing” of a new flavor gets the same treatment as a bigger purchase.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Social</h3>
+        <p class="evidence-strength-note">Ordered by evidence strength, not follower or view count (per HumanCoded's channel-ranking standard).</p>
+        <div class="channel-table-wrapper">
+          <table class="sim-table">
+            <thead><tr><th>Channel</th><th>Behavior observed</th></tr></thead>
+            <tbody>
+              <tr><td>YouTube</td><td>Flavor-ranking videos and “trying every flavor” hauls watched for the verdict, not the unboxing.</td></tr>
+              <tr><td>Reddit</td><td>r/snacks and r/Baking threads doing side-by-side flavor comparisons and mix-in combinations.</td></tr>
+              <tr><td>TikTok</td><td>“Rate this flavor” and remix videos — a new mix-in idea gets recreated within the day.</td></tr>
+              <tr><td>Instagram</td><td>Dessert-hunting Reels and flavor-drop announcements saved as a running want-to-try list.</td></tr>
+              <tr><td>Open web</td><td>Food-blog flavor reviews read for the specific verdict, not the recipe.</td></tr>
+              <tr><td>GDELT (news coverage)</td><td>Coverage of the “girl dinner” and little-treat trend entering mainstream food coverage.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Their World — Brand Affinities</h3>
+        <p class="field-hint">Text-only by design — logos appear only when a platform contributed usable material and clearance permits it.</p>
+        <div class="affinity-cloud">
+          <span class="chip">Flavor-drop culture</span>
+          <span class="chip">Snack unboxing content</span>
+          <span class="chip">Dessert-hunting maps &amp; lists</span>
+          <span class="chip">Mix-in combinations</span>
+          <span class="chip">Food TikTok tier lists</span>
+          <span class="chip">Girl-dinner plating</span>
+          <span class="chip">Late-night snack runs</span>
+          <span class="chip">Limited-edition flavor chasing</span>
+          <span class="chip">Taste-test verdicts</span>
+          <span class="chip">No-guilt snacking language</span>
+        </div>
+        <h4 style="margin-top:var(--space-4);">Publications this community is likely to read</h4>
+        <ul class="pub-list">
+          <li>Delish</li>
+          <li>Bon Appétit</li>
+          <li>Food52</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Their World — Social Inspiration</h3>
+        <p class="field-hint">Drawn from YouTube, TikTok, Instagram, Reddit and the open web for this evidence base — each item is tied to the source records behind this community.</p>
+        <div class="inspiration-grid">
+          <div class="inspiration-card">
+            <div class="src-class">YouTube</div>
+            <p><a href="#" class="src-link">Ranking every flavor in the lineup</a></p>
+            <p class="why">Why relevant: this community trusts a specific verdict over a general recommendation.</p>
+          </div>
+          <div class="inspiration-card">
+            <div class="src-class">TikTok</div>
+            <p><a href="#" class="src-link">Rate this mix-in, part 12</a></p>
+            <p class="why">Why relevant: an ongoing series format the community treats as a running conversation.</p>
+          </div>
+          <div class="inspiration-card">
+            <div class="src-class">Reddit</div>
+            <p><a href="#" class="src-link">r/snacks thread: “Best mix-in combo, change my mind”</a></p>
+            <p class="why">Why relevant: peer-tested combinations shared as a public experiment.</p>
+          </div>
+          <div class="inspiration-card">
+            <div class="src-class">Instagram</div>
+            <p><a href="#" class="src-link">Dessert-hunting Reel: new flavor drop, first reaction</a></p>
+            <p class="why">Why relevant: the “first reaction” format is how this community discovers what's worth trying.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="community-panel hidden" data-community="3">
+      <div class="card">
+        <p class="synth-statement">My life doesn't have room for a perfect routine, and I've stopped feeling bad about that. What I need is food that keeps up with me — in the car, between meetings, at the gate — without asking me to slow down first.</p>
+        <p class="field-hint" style="margin-top:-6px;">Synthesized insight — a strategic interpretation of the pattern, not a verbatim quote.</p>
+      </div>
+
+      <div class="card">
+        <h3>Interests</h3>
+        <div class="interest-groups">
+          <div>
+            <div class="group-label">Brand-adjacent</div>
+            <div><span class="lozenge">Oikos Pro</span></div>
+            <div><span class="lozenge">Protein drinks</span></div>
+            <div><span class="lozenge">Protein shakes</span></div>
+            <div><span class="lozenge">Grab-and-go snacks</span></div>
+            <div><span class="lozenge">Coffee</span></div>
+          </div>
+          <div>
+            <div class="group-label">Lifestyle</div>
+            <div><span class="lozenge">Commute culture</span></div>
+            <div><span class="lozenge">Travel</span></div>
+            <div><span class="lozenge">Parenting</span></div>
+            <div><span class="lozenge">Side hustles</span></div>
+            <div><span class="lozenge">Desk life</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Behaviors</h3>
+        <ul class="behavior-list">
+          <li>Eats in transitional moments — the car, between meetings, at the gate — not at a table.</li>
+          <li>Chooses food based on how little it disrupts the schedule, not how photogenic it is.</li>
+          <li>Stockpiles grab-and-go options in bulk so there's never a moment without an option.</li>
+          <li>Shares “what actually gets me through the day” content that skips the aspirational routine entirely.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Social</h3>
+        <p class="evidence-strength-note">Ordered by evidence strength, not follower or view count (per HumanCoded's channel-ranking standard).</p>
+        <div class="channel-table-wrapper">
+          <table class="sim-table">
+            <thead><tr><th>Channel</th><th>Behavior observed</th></tr></thead>
+            <tbody>
+              <tr><td>YouTube</td><td>“Realistic day in my life” vlogs watched for the logistics, not the aesthetics.</td></tr>
+              <tr><td>Reddit</td><td>r/WorkingMoms and r/Parenting threads swapping what actually survives a chaotic morning.</td></tr>
+              <tr><td>TikTok</td><td>“What I eat when I don't have time to eat” videos recreated because they require zero planning.</td></tr>
+              <tr><td>Instagram</td><td>Stories showing the snack stash in the car or bag, not a styled flat lay.</td></tr>
+              <tr><td>Open web</td><td>Time-saving parenting and productivity writeups read for the specific hack, not the philosophy.</td></tr>
+              <tr><td>GDELT (news coverage)</td><td>Coverage of the “time poverty” and always-on-parent-and-worker trend.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Their World — Brand Affinities</h3>
+        <p class="field-hint">Text-only by design — logos appear only when a platform contributed usable material and clearance permits it.</p>
+        <div class="affinity-cloud">
+          <span class="chip">Car-snack stashes</span>
+          <span class="chip">Airport &amp; travel food kits</span>
+          <span class="chip">Between-meeting eating</span>
+          <span class="chip">Bulk grab-and-go buying</span>
+          <span class="chip">Desk-drawer snack stock</span>
+          <span class="chip">Realistic day-in-the-life content</span>
+          <span class="chip">Time-saving parenting hacks</span>
+          <span class="chip">Coffee as a scheduling tool</span>
+          <span class="chip">Side-hustle hours</span>
+          <span class="chip">No-fuss meal logistics</span>
+        </div>
+        <h4 style="margin-top:var(--space-4);">Publications this community is likely to read</h4>
+        <ul class="pub-list">
+          <li>Real Simple</li>
+          <li>Parents</li>
+          <li>Fast Company</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Their World — Social Inspiration</h3>
+        <p class="field-hint">Drawn from YouTube, TikTok, Instagram, Reddit and the open web for this evidence base — each item is tied to the source records behind this community.</p>
+        <div class="inspiration-grid">
+          <div class="inspiration-card">
+            <div class="src-class">YouTube</div>
+            <p><a href="#" class="src-link">Realistic day in my life: three jobs, one lunch break</a></p>
+            <p class="why">Why relevant: this community trusts logistics over aesthetics.</p>
+          </div>
+          <div class="inspiration-card">
+            <div class="src-class">TikTok</div>
+            <p><a href="#" class="src-link">What I eat when I don't have time to eat</a></p>
+            <p class="why">Why relevant: zero-planning food is the actual constraint, not preference.</p>
+          </div>
+          <div class="inspiration-card">
+            <div class="src-class">Reddit</div>
+            <p><a href="#" class="src-link">r/WorkingMoms thread: “What survives a chaotic morning”</a></p>
+            <p class="why">Why relevant: peer-tested logistics shared as practical advice, not lifestyle content.</p>
+          </div>
+          <div class="inspiration-card">
+            <div class="src-class">Instagram</div>
+            <p><a href="#" class="src-link">Story: the snack stash in the car</a></p>
+            <p class="why">Why relevant: shows the real, unstyled version of how this community actually eats.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="community-panel hidden" data-community="4">
+      <div class="card">
+        <p class="synth-statement">My body is changing and I'm not going to spend the next decade apologizing for it. I want the strength, the energy and the confidence that come from actually understanding what's happening — not from pretending nothing is.</p>
+        <p class="field-hint" style="margin-top:-6px;">Synthesized insight — a strategic interpretation of the pattern, not a verbatim quote.</p>
+      </div>
+
+      <div class="card">
+        <h3>Interests</h3>
+        <div class="interest-groups">
+          <div>
+            <div class="group-label">Brand-adjacent</div>
+            <div><span class="lozenge">Protein</span></div>
+            <div><span class="lozenge">Greek yogurt</span></div>
+            <div><span class="lozenge">Calcium</span></div>
+            <div><span class="lozenge">High-protein snacks</span></div>
+            <div><span class="lozenge">Shakes</span></div>
+          </div>
+          <div>
+            <div class="group-label">Lifestyle</div>
+            <div><span class="lozenge">Strength training</span></div>
+            <div><span class="lozenge">Sleep</span></div>
+            <div><span class="lozenge">Longevity</span></div>
+            <div><span class="lozenge">Hormone wellness</span></div>
+            <div><span class="lozenge">Walking &amp; low-impact movement</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Behaviors</h3>
+        <ul class="behavior-list">
+          <li>Treats symptom research as homework — reads clinical-adjacent content and brings specific questions to doctors.</li>
+          <li>Rebuilds fitness routines around strength and bone density instead of the calorie-burn framing of decades past.</li>
+          <li>Compares notes on what actually worked in specific, dated terms (“this helped at month three”), not generic reassurance.</li>
+          <li>Reclaims the conversation publicly — posts about symptoms and solutions instead of treating menopause as private.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Social</h3>
+        <p class="evidence-strength-note">Ordered by evidence strength, not follower or view count (per HumanCoded's channel-ranking standard).</p>
+        <div class="channel-table-wrapper">
+          <table class="sim-table">
+            <thead><tr><th>Channel</th><th>Behavior observed</th></tr></thead>
+            <tbody>
+              <tr><td>YouTube</td><td>Dr. Mary Claire Haver–style clips on hormonal changes watched and rewatched for the specific protocol.</td></tr>
+              <tr><td>Reddit</td><td>r/Menopause threads comparing symptom timelines and what helped, in specific, dated terms.</td></tr>
+              <tr><td>TikTok</td><td>Clips on protein targets in perimenopause saved as reference, not scrolled past.</td></tr>
+              <tr><td>Instagram</td><td>Midlife-strength creator carousels pairing a lifting update with a hormone-health explainer.</td></tr>
+              <tr><td>Open web</td><td>Longevity and hormone-wellness writeups read for the actionable protocol, not general awareness.</td></tr>
+              <tr><td>GDELT (news coverage)</td><td>Coverage of the mainstreaming of menopause conversation in media and workplaces.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Their World — Brand Affinities</h3>
+        <p class="field-hint">Text-only by design — logos appear only when a platform contributed usable material and clearance permits it.</p>
+        <div class="affinity-cloud">
+          <span class="chip">Midlife strength training</span>
+          <span class="chip">Hormone-health education</span>
+          <span class="chip">Bone-density awareness</span>
+          <span class="chip">Perimenopause symptom tracking</span>
+          <span class="chip">Longevity &amp; healthspan content</span>
+          <span class="chip">Sleep-quality routines</span>
+          <span class="chip">Community symptom comparisons</span>
+          <span class="chip">Calcium &amp; protein-forward eating</span>
+          <span class="chip">Low-impact movement &amp; walking</span>
+          <span class="chip">Confidence-forward midlife messaging</span>
+        </div>
+        <h4 style="margin-top:var(--space-4);">Publications this community is likely to read</h4>
+        <ul class="pub-list">
+          <li>Oprah Daily</li>
+          <li>Women's Health</li>
+          <li>Prevention</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Their World — Social Inspiration</h3>
+        <p class="field-hint">Drawn from YouTube, TikTok, Instagram, Reddit and the open web for this evidence base — each item is tied to the source records behind this community.</p>
+        <div class="inspiration-grid">
+          <div class="inspiration-card">
+            <div class="src-class">YouTube</div>
+            <p><a href="#" class="src-link">Clip: protein targets in perimenopause</a></p>
+            <p class="why">Why relevant: this community treats hormone-health education as homework, saved for reference, not passive viewing.</p>
+          </div>
+          <div class="inspiration-card">
+            <div class="src-class">TikTok</div>
+            <p><a href="#" class="src-link">Clip: strength training after 45, what changed</a></p>
+            <p class="why">Why relevant: midlife-specific fitness advice gets more trust than generic fitness content.</p>
+          </div>
+          <div class="inspiration-card">
+            <div class="src-class">Reddit</div>
+            <p><a href="#" class="src-link">r/Menopause thread: “What helped at month three”</a></p>
+            <p class="why">Why relevant: specific, dated peer comparisons are the community's trusted currency.</p>
+          </div>
+          <div class="inspiration-card">
+            <div class="src-class">Instagram</div>
+            <p><a href="#" class="src-link">Midlife-strength carousel: lifting update + hormone explainer</a></p>
+            <p class="why">Why relevant: pairs the physical result with the underlying hormone-health reasoning.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+      <div class="card">
+        <h3>Behaviors</h3>
+        <ul class="behavior-list">
+          <li>Builds routines from social trends and tests the next hack almost immediately.</li>
+          <li>Tracks sleep, recovery and macros — and lets the data decide what stays in the routine.</li>
+          <li>Upgrades one variable at a time: same breakfast, better protein.</li>
+          <li>Treats the morning routine as a product — engineered, repeatable and proudly shared.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Social</h3>
+        <p class="evidence-strength-note">Ordered by evidence strength, not follower or view count (per HumanCoded's channel-ranking standard).</p>
+        <div class="channel-table-wrapper">
+          <table class="sim-table">
+            <thead><tr><th>Channel</th><th>Behavior observed</th></tr></thead>
+            <tbody>
+              <tr><td>YouTube</td><td>Huberman Lab protocol clips and Max Euceda–style "what I eat in a day" videos watched as system blueprints, not entertainment.</td></tr>
+              <tr><td>Reddit</td><td>r/fitness and r/Supplements threads doing peer-reviewed protein math and stack audits in the community's own words.</td></tr>
+              <tr><td>TikTok</td><td>High-protein meal builds and "tried the viral protocol" updates — recreated within days of trending.</td></tr>
+              <tr><td>Instagram</td><td>Physique-creator Reels with macros on screen — the engineered fridge and the filmed 5am hour.</td></tr>
+              <tr><td>Open web</td><td>Sleep-optimization, supplement-stack and functional-food writeups treated as protocols to test, not content to browse.</td></tr>
+              <tr><td>GDELT (news coverage)</td><td>Coverage of the wellness-optimization shift — protein-forward eating, sleep tech and functional foods going mainstream.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Their World — Brand Affinities</h3>
+        <p class="field-hint">Text-only by design — logos appear only when a platform contributed usable material and clearance permits it.</p>
+        <div class="affinity-cloud">
+          <span class="chip">Wearables &amp; recovery tech</span>
+          <span class="chip">Home-gym &amp; strength culture</span>
+          <span class="chip">Supplement stacks &amp; electrolytes</span>
+          <span class="chip">Sleep-optimization gear</span>
+          <span class="chip">Functional foods &amp; adaptogens</span>
+          <span class="chip">Huberman Lab &amp; protocol podcasts</span>
+          <span class="chip">Protein-forward breakfast culture</span>
+          <span class="chip">Run clubs &amp; recovery days</span>
+          <span class="chip">Habit trackers &amp; streaks</span>
+          <span class="chip">Cold plunge &amp; sauna culture</span>
+        </div>
+        <h4 style="margin-top:var(--space-4);">Publications this community is likely to read</h4>
+        <ul class="pub-list">
+          <li>Men's Health</li>
+          <li>Muscle &amp; Fitness</li>
+          <li>GQ</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Their World — Social Inspiration</h3>
+        <p class="field-hint">Drawn from YouTube, TikTok, Instagram, Reddit and the open web for this evidence base — each item is tied to the source records behind this community.</p>
+        <div class="inspiration-grid">
+          <div class="inspiration-card">
+            <div class="src-class">YouTube</div>
+            <p><a href="#" class="src-link">Huberman Lab clip: protein timing and the first meal</a></p>
+            <p class="why">Why relevant: this community turns podcast protocols into breakfast rules — often within the week.</p>
+          </div>
+          <div class="inspiration-card">
+            <div class="src-class">TikTok</div>
+            <p><a href="#" class="src-link">Max Euceda–style "what I eat in a day: 180g protein"</a></p>
+            <p class="why">Why relevant: creator-led meal engineering that gets recreated, macro for macro, within days.</p>
+          </div>
+          <div class="inspiration-card">
+            <div class="src-class">Reddit</div>
+            <p><a href="#" class="src-link">r/fitness thread: "greek yogurt is the lazy 40g"</a></p>
+            <p class="why">Why relevant: peer-validated protein math in the community's own words — yogurt as the efficient default.</p>
+          </div>
+          <div class="inspiration-card">
+            <div class="src-class">Instagram</div>
+            <p><a href="#" class="src-link">Physique-creator Reel: fridge restock, macros on screen</a></p>
+            <p class="why">Why relevant: the engineered-fridge aesthetic — optimization made shareable.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ======================= 5. HOW WE KNOW ======================= -->
@@ -998,6 +1529,13 @@
         <p class="dek">Every interest and behavior traces back to source records. Expand any statement to see what it rests on.</p>
       </div>
 
+      <div class="community-switcher" role="group" aria-label="Select a community">
+        <button type="button" class="community-pill" data-community-pill="0">01 · Strong Girl Energy</button>
+        <button type="button" class="community-pill" data-community-pill="1">02 · The Wellness Maxxers</button>
+        <button type="button" class="community-pill" data-community-pill="2">03 · The Little Treat Club</button>
+        <button type="button" class="community-pill" data-community-pill="3">04 · The Hot Mess Express</button>
+        <button type="button" class="community-pill" data-community-pill="4">05 · The Menopause Mavens</button>
+      </div>
       <div class="bts-panel">
         <div class="bts-title">Behind the scenes — evidence chain</div>
         <p>Every displayed claim carries this chain of custody, end to end. Nothing here is generated fresh at display time — the chain is built during processing and simply rendered here.</p>
@@ -1017,6 +1555,227 @@
         <div class="chain-step" role="listitem"><div class="chain-num">06</div><h4>Displayed claim</h4><p>The sentence you see on the profile page.</p></div>
       </div>
 
+    <div class="community-panel" data-community="0">
+      <div class="card">
+        <h3>Interests</h3>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — brand-adjacent</div>
+          <p class="claim-text">Protein is treated as a training input to hit, not a diet rule to follow.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Eating for the program, not the scale</a></div><div>The Rep Range</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-21</div><div>&quot;protein target training input&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Daily protein math, realistic version</a></div><div>Reddit (r/xxfitness)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-17</div><div>&quot;protein per meal thread women&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Why lifters eat more protein than dieters</a></div><div>Women's Health</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-14</div><div>&quot;protein intake strength training women&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Community survey: fitness and nutrition values in 2026</a></div><div>General Social Survey (GSS)</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-09</div><div>&quot;fitness nutrition values series&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Protein intake and exercise behaviors, survey update</a></div><div>CDC BRFSS</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-03</div><div>&quot;protein intake exercise survey&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — brand-adjacent</div>
+          <p class="claim-text">Greek yogurt is the go-to post-lift snack — enough protein to matter, little enough prep to matter more.</p>
+          <details class="sources-disclosure"><summary>Show sources (6)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The post-lift fridge raid</a></div><div>Strength Signal</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-20</div><div>&quot;post workout snack greek yogurt&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Post-lift snack, 25g protein in one bowl</a></div><div>TikTok</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-16</div><div>&quot;post workout yogurt bowl&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">What do you eat right after training? Thread</a></div><div>Reddit (r/xxfitness)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-12</div><div>&quot;post workout snack thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Greek yogurt attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-08</div><div>&quot;greek yogurt attention trend&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">At-home dairy spend by region</a></div><div>BEA Regional PCE</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-05</div><div>&quot;dairy spend regional&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Household food-at-home patterns, supplement</a></div><div>Census ACS / CPS supplement</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-02</div><div>&quot;food at home household survey&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — brand-adjacent</div>
+          <p class="claim-text">Oikos Pro gets named specifically in stack comparisons, not lumped in as “a protein yogurt.”</p>
+          <details class="sources-disclosure"><summary>Show sources (4)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Reading the tub like a nutrition label</a></div><div>The Rep Range</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-19</div><div>&quot;high protein yogurt brand compare&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Which protein yogurt actually hits 20g+? Thread</a></div><div>Reddit (r/xxfitness)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-13</div><div>&quot;protein yogurt brand thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">High-protein yogurt brand attention trend</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-10</div><div>&quot;protein yogurt brand attention trend&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">News coverage of the high-protein yogurt category</a></div><div>GDELT news index</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-06</div><div>&quot;high protein yogurt category coverage&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — brand-adjacent</div>
+          <p class="claim-text">Shakes are backup fuel for a missed meal, not a meal-replacement philosophy.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The shake is a backup plan, not the plan</a></div><div>Strength Signal</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-18</div><div>&quot;protein shake backup meal&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">What's actually in my gym bag</a></div><div>YouTube</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-15</div><div>&quot;gym bag protein shake video&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Shake or real food after training? Thread</a></div><div>Reddit (r/xxfitness)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-11</div><div>&quot;protein shake vs food thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Quantified training-nutrition thread analysis</a></div><div>Hacker News</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-04</div><div>&quot;training nutrition tracking thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Time-use patterns around exercise and meals</a></div><div>BLS American Time Use Survey</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-01</div><div>&quot;exercise meal time use&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — brand-adjacent</div>
+          <p class="claim-text">Recipes get judged on protein-per-effort — the fewer steps to the same gram count, the better.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Five-ingredient, 30-gram recipes</a></div><div>Capable, Not Skinny</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-17</div><div>&quot;high protein recipe five ingredient&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">30g protein, one pan, ten minutes</a></div><div>TikTok</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-14</div><div>&quot;high protein recipe quick&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Recipe swap thread: protein per effort</a></div><div>Reddit (r/xxfitness)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-10</div><div>&quot;protein recipe swap thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The no-fuss high-protein recipes lifters actually make</a></div><div>Women's Health</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-07</div><div>&quot;high protein recipe women lifters&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">High-protein recipe attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-02</div><div>&quot;high protein recipe attention trend&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — lifestyle</div>
+          <p class="claim-text">Strength training is scheduled like an appointment and logged like a project — sets, reps, load, progress.</p>
+          <details class="sources-disclosure"><summary>Show sources (6)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The spreadsheet that runs my training</a></div><div>The Rep Range</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-23</div><div>&quot;strength training log spreadsheet&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Program review megathread</a></div><div>Reddit (r/xxfitness)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-19</div><div>&quot;strength program review thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Full training session, week 6 of 12</a></div><div>YouTube</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-16</div><div>&quot;strength program week video&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Why more women are lifting heavy</a></div><div>Women's Health</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-13</div><div>&quot;women strength training trend&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Time-use patterns for structured exercise</a></div><div>BLS American Time Use Survey</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-08</div><div>&quot;structured exercise time use&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Gym membership and equipment spend by region</a></div><div>BEA Regional PCE</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-04</div><div>&quot;gym spend regional&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — lifestyle</div>
+          <p class="claim-text">Pilates is the recovery day, not the main event — a deliberate break, not a replacement for lifting.</p>
+          <details class="sources-disclosure"><summary>Show sources (4)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The off-day that isn't a rest day</a></div><div>Strength Signal</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-15</div><div>&quot;pilates recovery day lifting&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">What do you do on off days? Thread</a></div><div>Reddit (r/xxfitness)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-11</div><div>&quot;off day pilates thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Pilates attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-06</div><div>&quot;pilates attention trend&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Why lifters are adding one Pilates class a week</a></div><div>Self</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-01</div><div>&quot;pilates strength training crossover&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — lifestyle</div>
+          <p class="claim-text">Running shows up as cardio with a purpose — a 5K goal or a recovery jog, rarely a standalone identity.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Running as the cardio that doesn't undo the lifting</a></div><div>Capable, Not Skinny</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-20</div><div>&quot;running strength training balance&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">5K training while lifting, thread</a></div><div>Reddit (r/xxfitness)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-17</div><div>&quot;5k training lifting thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Recovery jog, easy pace, no watch pressure</a></div><div>TikTok</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-14</div><div>&quot;recovery run content&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The hybrid athlete trend: lifting plus running</a></div><div>Shape</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-09</div><div>&quot;hybrid athlete running lifting&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">5K training attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-03</div><div>&quot;5k training attention trend&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — lifestyle</div>
+          <p class="claim-text">Recovery gets the same seriousness as the workout — sleep, protein timing and mobility work are all part of the program.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Recovery is part of the program, not an afterthought</a></div><div>The Rep Range</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-22</div><div>&quot;recovery routine strength training&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Sore and undertrained vs actually recovering, thread</a></div><div>Reddit (r/xxfitness)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-18</div><div>&quot;recovery vs soreness thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Mobility routine Reel, post-lift stretch sequence</a></div><div>Instagram</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-12</div><div>&quot;post lift mobility routine&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Community survey: health optimization values in 2026</a></div><div>General Social Survey (GSS)</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-07</div><div>&quot;health optimization values series&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Recovery and sleep behaviors, survey update</a></div><div>CDC BRFSS</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-02</div><div>&quot;recovery sleep behavior survey&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — lifestyle</div>
+          <p class="claim-text">The gym is a social space first — training partners, regulars by name, and a shared vocabulary for progress.</p>
+          <details class="sources-disclosure"><summary>Show sources (6)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Regulars: the unofficial roster of the 6am class</a></div><div>Strength Signal</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-21</div><div>&quot;gym regulars community&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Made gym friends and didn't expect to, thread</a></div><div>Reddit (r/xxfitness)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-16</div><div>&quot;gym friends thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Gym vlog: training partner day</a></div><div>YouTube</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-13</div><div>&quot;gym vlog training partner&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Gym-girl fit-check carousel, before the lift</a></div><div>Instagram</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-10</div><div>&quot;gym fit check carousel&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">News coverage of women's gyms and lifting communities</a></div><div>GDELT news index</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-05</div><div>&quot;women gym community coverage&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Gym-culture content attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-01</div><div>&quot;gym culture attention trend&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <h3 style="margin-top:var(--space-6);">Behaviors</h3>
+
+        <div class="claim-block">
+          <div class="claim-kind">Behavior</div>
+          <p class="claim-text">Makes strength training visibly social — posts PRs, tags training partners, treats the gym as a place to be seen showing up.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The PR post as social proof</a></div><div>The Rep Range</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-19</div><div>&quot;PR post training partner tag&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">PR video, training partners tagged</a></div><div>Instagram</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-15</div><div>&quot;PR video tagged training&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Hyping each other's PRs, thread</a></div><div>Reddit (r/xxfitness)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-11</div><div>&quot;PR hype thread lifting&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Strength-PR content attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-06</div><div>&quot;PR content attention trend&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Coverage of the women's lifting community online</a></div><div>GDELT news index</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-02</div><div>&quot;women lifting community coverage&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Behavior</div>
+          <p class="claim-text">Saves “what I eat in a day” videos from approachable, non-intimidating lifters as meal templates, not entertainment.</p>
+          <details class="sources-disclosure"><summary>Show sources (4)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The WIEAD videos that are actually useful</a></div><div>Capable, Not Skinny</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-18</div><div>&quot;what i eat in a day useful&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">What I eat in a day: training for a deadlift PR</a></div><div>TikTok</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-14</div><div>&quot;what i eat in a day lifter&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Which WIEAD creators do you actually trust? Thread</a></div><div>Reddit (r/xxfitness)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-09</div><div>&quot;wiead creator trust thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">What-I-eat-in-a-day attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-04</div><div>&quot;wiead attention trend&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Behavior</div>
+          <p class="claim-text">Trades protein hacks and recipe swaps in group chats, turning one person's find into the group's new default.</p>
+          <details class="sources-disclosure"><summary>Show sources (6)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">How one recipe becomes the whole group's breakfast</a></div><div>The Rep Range</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-20</div><div>&quot;recipe swap group default&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Recipe swap thread: protein per effort</a></div><div>Reddit (r/xxfitness)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-16</div><div>&quot;protein recipe swap thread two&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Stole this recipe from my lifting group chat</a></div><div>TikTok</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-12</div><div>&quot;recipe from group chat&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The group chat that runs on protein hacks</a></div><div>Strength Signal</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-08</div><div>&quot;protein hack group chat&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Shared meal-prep spreadsheets, thread analysis</a></div><div>Hacker News</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-05</div><div>&quot;meal prep spreadsheet sharing thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Food-at-home spend by region</a></div><div>BEA Regional PCE</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-01</div><div>&quot;food at home spend regional&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Behavior</div>
+          <p class="claim-text">Talks about strength in terms of what the body can do, pushing back when a comment reduces it to how the body looks.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Strong, not smaller: the reframe</a></div><div>Capable, Not Skinny</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-21</div><div>&quot;strength capability not appearance&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Please stop complimenting my weight loss, thread</a></div><div>Reddit (r/xxfitness)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-17</div><div>&quot;compliment weight loss thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Why “you look strong” beats “you look small”</a></div><div>Women's Health</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-13</div><div>&quot;strong not small messaging&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Community survey: body image and fitness values in 2026</a></div><div>General Social Survey (GSS)</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-08</div><div>&quot;body image fitness values series&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Body image and exercise behaviors, survey update</a></div><div>CDC BRFSS</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-03</div><div>&quot;body image exercise survey&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="community-panel hidden" data-community="1">
       <div class="card">
         <h3>Interests</h3>
 
@@ -1231,6 +1990,665 @@
           </details>
         </div>
       </div>
+    </div>
+
+    <div class="community-panel hidden" data-community="2">
+      <div class="card">
+        <h3>Interests</h3>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — brand-adjacent</div>
+          <p class="claim-text">A base product is treated as a starting point to remix, not a finished thing to eat as-is.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The remix is the point</a></div><div>The Flavor Ledger</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-22</div><div>&quot;remix snack base product&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Remixed this yogurt into a whole dessert</a></div><div>TikTok</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-18</div><div>&quot;yogurt remix dessert video&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Best remix combos thread</a></div><div>Reddit (r/snacks)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-14</div><div>&quot;remix snack combo thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Snack-remix attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-09</div><div>&quot;snack remix attention trend&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Coverage of the snack-remix trend online</a></div><div>GDELT news index</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-04</div><div>&quot;snack remix trend coverage&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — brand-adjacent</div>
+          <p class="claim-text">Flavor gets ranked and argued over the way other communities argue about gear.</p>
+          <details class="sources-disclosure"><summary>Show sources (6)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The flavor tier list, revisited</a></div><div>Snack Rotation</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-21</div><div>&quot;flavor tier list ranking&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Unpopular flavor opinions thread</a></div><div>Reddit (r/snacks)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-17</div><div>&quot;unpopular flavor opinion thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Ranking every flavor in the lineup</a></div><div>YouTube</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-13</div><div>&quot;flavor ranking video&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Rate this flavor 1-10</a></div><div>TikTok</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-10</div><div>&quot;rate this flavor video&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Flavor-ranking content attention trend</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-06</div><div>&quot;flavor ranking attention trend&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Household snack and dessert spending, supplement</a></div><div>Census ACS / CPS supplement</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-01</div><div>&quot;snack dessert spending household&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — brand-adjacent</div>
+          <p class="claim-text">Chocolate is the flavor that gets the most scrutiny — mediocre chocolate is the one thing that isn't forgiven.</p>
+          <details class="sources-disclosure"><summary>Show sources (4)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Chocolate is where brands get judged hardest</a></div><div>The Flavor Ledger</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-19</div><div>&quot;chocolate flavor scrutiny snack&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Worst chocolate flavor releases, thread</a></div><div>Reddit (r/snacks)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-15</div><div>&quot;worst chocolate flavor thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Chocolate-flavor attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-11</div><div>&quot;chocolate flavor attention trend&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Why chocolate is the make-or-break flavor</a></div><div>Dessert Radar</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-07</div><div>&quot;chocolate flavor make or break&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — brand-adjacent</div>
+          <p class="claim-text">Mix-ins are how this community personalizes a product that ships the same for everyone.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The mix-in drawer</a></div><div>Snack Rotation</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-20</div><div>&quot;mix in personalize snack&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">My go-to mix-in combo</a></div><div>TikTok</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-16</div><div>&quot;mix in combo video&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Best mix-ins for a plain base, thread</a></div><div>Reddit (r/Baking)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-12</div><div>&quot;mix in combo thread baking&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The mix-in trend taking over dessert bowls</a></div><div>Bon Appétit</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-08</div><div>&quot;mix in trend dessert&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Mix-in attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-03</div><div>&quot;mix in attention trend&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — brand-adjacent</div>
+          <p class="claim-text">Dessert isn't an indulgence category to apologize for — it's a daily category with its own standards.</p>
+          <details class="sources-disclosure"><summary>Show sources (6)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Dessert every day, no apology</a></div><div>Dessert Radar</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-23</div><div>&quot;daily dessert no guilt&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Dessert every night, thread</a></div><div>Reddit (r/snacks)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-19</div><div>&quot;dessert every day thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Why “everyday dessert” is having a moment</a></div><div>Food52</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-15</div><div>&quot;everyday dessert trend&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Dessert-hunting Reel, tonight's pick</a></div><div>Instagram</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-11</div><div>&quot;dessert hunting reel&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Coverage of the everyday-dessert and girl-dinner trend</a></div><div>GDELT news index</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-06</div><div>&quot;everyday dessert girl dinner coverage&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Community survey: food enjoyment values in 2026</a></div><div>General Social Survey (GSS)</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-02</div><div>&quot;food enjoyment values series&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — lifestyle</div>
+          <p class="claim-text">Food TikTok is the primary discovery channel — a flavor doesn't exist for this community until it's shown, not described.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">If it's not on video, did it even launch</a></div><div>The Flavor Ledger</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-22</div><div>&quot;food tiktok discovery channel&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">New flavor first-look video</a></div><div>TikTok</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-18</div><div>&quot;new flavor first look video&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Found this on food TikTok, thread</a></div><div>Reddit (r/snacks)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-14</div><div>&quot;found on food tiktok thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Food TikTok attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-09</div><div>&quot;food tiktok attention trend&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Coverage of food TikTok's influence on snack sales</a></div><div>GDELT news index</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-04</div><div>&quot;food tiktok influence coverage&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — lifestyle</div>
+          <p class="claim-text">The “little treat” isn't a slip-up in a diet — it's a small, planned-for reward built into the day.</p>
+          <details class="sources-disclosure"><summary>Show sources (6)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The little treat is not a cheat day</a></div><div>Snack Rotation</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-21</div><div>&quot;little treat planned reward&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">What's your little treat today? Thread</a></div><div>Reddit (r/snacks)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-17</div><div>&quot;little treat today thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">My little treat of the day</a></div><div>TikTok</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-13</div><div>&quot;little treat of the day video&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The little-treat trend, explained</a></div><div>Delish</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-10</div><div>&quot;little treat trend explained&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Little-treat culture attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-06</div><div>&quot;little treat attention trend&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Discretionary snack spend by region</a></div><div>BEA Regional PCE</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-01</div><div>&quot;discretionary snack spend regional&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — lifestyle</div>
+          <p class="claim-text">Dessert hunting is an active hobby — a running list of what to try next, not an impulse decision.</p>
+          <details class="sources-disclosure"><summary>Show sources (4)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The want-to-try list, quarterly update</a></div><div>Dessert Radar</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-20</div><div>&quot;dessert want to try list&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Dessert-hunting map, saved spots</a></div><div>Instagram</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-16</div><div>&quot;dessert hunting map&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Dessert bucket list, thread</a></div><div>Reddit (r/snacks)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-12</div><div>&quot;dessert bucket list thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Dessert-hunting content attention trend</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-07</div><div>&quot;dessert hunting attention trend&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — lifestyle</div>
+          <p class="claim-text">‘Girl dinner’ gives permission to build a plate around small, flavor-first things instead of a full meal.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The girl dinner is a flavor plate, not a meal plan</a></div><div>The Flavor Ledger</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-19</div><div>&quot;girl dinner flavor plate&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Tonight's girl dinner</a></div><div>TikTok</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-15</div><div>&quot;girl dinner video&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Girl dinner ideas, thread</a></div><div>Reddit (r/snacks)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-11</div><div>&quot;girl dinner ideas thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Coverage of the girl-dinner trend</a></div><div>GDELT news index</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-06</div><div>&quot;girl dinner trend coverage&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Household meal-pattern shifts, supplement</a></div><div>Census ACS / CPS supplement</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-02</div><div>&quot;meal pattern shift household&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — lifestyle</div>
+          <p class="claim-text">Late-night snacking is planned for, not hidden — it's part of the day's rhythm, not a lapse.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The 9pm snack is scheduled</a></div><div>Snack Rotation</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-18</div><div>&quot;late night snack scheduled&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">What's your late-night snack, thread</a></div><div>Reddit (r/snacks)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-14</div><div>&quot;late night snack thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Why late-night snacking lost its stigma</a></div><div>Bon Appétit</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-10</div><div>&quot;late night snacking stigma&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Time-use patterns for evening eating</a></div><div>BLS American Time Use Survey</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-05</div><div>&quot;evening eating time use&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Late-night snack attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-01</div><div>&quot;late night snack attention trend&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <h3 style="margin-top:var(--space-6);">Behaviors</h3>
+
+        <div class="claim-block">
+          <div class="claim-kind">Behavior</div>
+          <p class="claim-text">Treats snacking as culture, not cheating — refuses guilt language in captions and comments.</p>
+          <details class="sources-disclosure"><summary>Show sources (4)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Banning the word ‘cheat’ from the caption</a></div><div>Dessert Radar</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-20</div><div>&quot;no guilt snacking language&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Stop calling it a cheat meal, thread</a></div><div>Reddit (r/snacks)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-16</div><div>&quot;stop cheat meal language thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">This isn't a cheat day, it's dinner</a></div><div>TikTok</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-12</div><div>&quot;not a cheat day video&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">No-guilt snacking language attention trend</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-07</div><div>&quot;no guilt snacking attention trend&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Behavior</div>
+          <p class="claim-text">Ranks flavors publicly, building informal tier lists that other people vote on and remix.</p>
+          <details class="sources-disclosure"><summary>Show sources (6)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The crowd-sourced tier list</a></div><div>The Flavor Ledger</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-22</div><div>&quot;crowdsourced flavor tier list&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Ranking every flavor in the lineup</a></div><div>YouTube</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-18</div><div>&quot;flavor ranking video tier&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Official flavor tier list, vote here</a></div><div>Reddit (r/snacks)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-14</div><div>&quot;flavor tier list vote thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Remake this tier list with your picks</a></div><div>TikTok</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-10</div><div>&quot;remake tier list video&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Flavor tier-list attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-05</div><div>&quot;flavor tier list attention trend&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Coverage of flavor-ranking culture online</a></div><div>GDELT news index</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-01</div><div>&quot;flavor ranking culture coverage&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Behavior</div>
+          <p class="claim-text">Shares taste-test verdicts in short, specific reviews rather than generic praise.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The one-line verdict format</a></div><div>Snack Rotation</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-21</div><div>&quot;taste test verdict format&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Honest taste test, no hype, thread</a></div><div>Reddit (r/snacks)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-17</div><div>&quot;honest taste test thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Taste test verdict in 15 seconds</a></div><div>TikTok</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-13</div><div>&quot;taste test verdict video&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Why specific reviews beat five-star ratings</a></div><div>Delish</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-08</div><div>&quot;specific review vs star rating&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Taste-test content attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-03</div><div>&quot;taste test attention trend&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Behavior</div>
+          <p class="claim-text">Turns an everyday snack into content — the “unboxing” of a new flavor gets the same treatment as a bigger purchase.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The snack unboxing format</a></div><div>Dessert Radar</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-19</div><div>&quot;snack unboxing format&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">New-flavor unboxing Reel</a></div><div>Instagram</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-15</div><div>&quot;flavor unboxing reel&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Why do we unbox snacks now, thread</a></div><div>Reddit (r/snacks)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-11</div><div>&quot;snack unboxing thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Coverage of snack unboxing content</a></div><div>GDELT news index</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-06</div><div>&quot;snack unboxing coverage&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Snack unboxing attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-02</div><div>&quot;snack unboxing attention trend&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="community-panel hidden" data-community="3">
+      <div class="card">
+        <h3>Interests</h3>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — brand-adjacent</div>
+          <p class="claim-text">Oikos Pro gets chosen specifically because it needs no prep and survives a bag or car console.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The yogurt that survives the glovebox</a></div><div>The Between Times</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-22</div><div>&quot;no prep yogurt grab and go&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">What protein yogurt actually travels well, thread</a></div><div>Reddit (r/WorkingMoms)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-18</div><div>&quot;protein yogurt travel thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Car console snack stash tour</a></div><div>TikTok</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-14</div><div>&quot;car snack stash video&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Grab-and-go yogurt attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-09</div><div>&quot;grab and go yogurt attention trend&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Household food-at-home patterns, supplement</a></div><div>Census ACS / CPS supplement</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-04</div><div>&quot;food at home household survey&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — brand-adjacent</div>
+          <p class="claim-text">Protein drinks are the answer to ‘I have four minutes,’ not a fitness routine.</p>
+          <details class="sources-disclosure"><summary>Show sources (4)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The four-minute lunch</a></div><div>Logistics of Lunch</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-21</div><div>&quot;protein drink four minute lunch&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Drinking my lunch again, thread</a></div><div>Reddit (r/Parenting)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-17</div><div>&quot;drinking lunch protein thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Protein-drink attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-13</div><div>&quot;protein drink attention trend&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The rise of the meal-in-a-bottle for working parents</a></div><div>Fast Company</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-08</div><div>&quot;meal in a bottle working parents&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — brand-adjacent</div>
+          <p class="claim-text">Shakes get stocked in bulk so there's never a moment without an option in reach.</p>
+          <details class="sources-disclosure"><summary>Show sources (6)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The bulk-buy protein shelf</a></div><div>Runs on Fumes</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-20</div><div>&quot;bulk buy protein shake stock&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Costco protein shake haul, thread</a></div><div>Reddit (r/WorkingMoms)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-16</div><div>&quot;costco protein shake thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">My desk-drawer protein stash</a></div><div>TikTok</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-12</div><div>&quot;desk drawer protein stash video&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Protein-shake bulk-buy attention trend</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-07</div><div>&quot;protein shake bulk buy attention trend&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Bulk grocery spend by region</a></div><div>BEA Regional PCE</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-03</div><div>&quot;bulk grocery spend regional&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Grocery spend, ZIP-level</a></div><div>IRS SOI ZIP Income (reference dataset)</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-01</div><div>&quot;grocery spend by zip&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — brand-adjacent</div>
+          <p class="claim-text">Grab-and-go isn't a category, it's a requirement — anything that needs a plate gets skipped.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">If it needs a plate, it's not happening</a></div><div>The Between Times</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-19</div><div>&quot;grab and go requirement snack&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Snacks that survive a diaper bag, thread</a></div><div>Reddit (r/Parenting)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-15</div><div>&quot;diaper bag snack thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The no-plate lunch, solved</a></div><div>Real Simple</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-11</div><div>&quot;no plate lunch solved&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Grab-and-go snack attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-06</div><div>&quot;grab and go snack attention trend&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Coverage of the grab-and-go food category growth</a></div><div>GDELT news index</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-02</div><div>&quot;grab and go category growth coverage&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — brand-adjacent</div>
+          <p class="claim-text">Coffee is a scheduling tool as much as a drink — it marks the start of whichever job is first today.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Coffee is the start bell</a></div><div>Logistics of Lunch</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-18</div><div>&quot;coffee scheduling tool routine&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">What time is your first coffee, thread</a></div><div>Reddit (r/WorkingMoms)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-14</div><div>&quot;first coffee time thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Coffee number three, still going</a></div><div>TikTok</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-10</div><div>&quot;coffee number three video&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Time-use patterns for morning routines</a></div><div>BLS American Time Use Survey</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-05</div><div>&quot;morning routine time use&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Coffee-routine attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-01</div><div>&quot;coffee routine attention trend&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — lifestyle</div>
+          <p class="claim-text">The commute is where the day's first and last meals actually happen.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Eating breakfast at 45 miles an hour</a></div><div>Runs on Fumes</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-23</div><div>&quot;eating in car commute&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Car breakfast, every day, thread</a></div><div>Reddit (r/WorkingMoms)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-19</div><div>&quot;car breakfast thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Commute snack setup</a></div><div>TikTok</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-15</div><div>&quot;commute snack video&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Coverage of commute-time eating habits</a></div><div>GDELT news index</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-10</div><div>&quot;commute eating habits coverage&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Commute-eating attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-06</div><div>&quot;commute eating attention trend&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — lifestyle</div>
+          <p class="claim-text">Travel days run on whatever fits in a bag through security — packed, not purchased at the gate.</p>
+          <details class="sources-disclosure"><summary>Show sources (4)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The airport-proof snack bag</a></div><div>The Between Times</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-21</div><div>&quot;airport snack bag travel&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">What do you pack for flights with kids, thread</a></div><div>Reddit (r/Parenting)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-17</div><div>&quot;flight snack pack thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The carry-on food kit that actually works</a></div><div>Real Simple</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-12</div><div>&quot;carry on food kit&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Travel-snack attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-08</div><div>&quot;travel snack attention trend&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — lifestyle</div>
+          <p class="claim-text">Parenting logistics dictate the food plan more than taste — what survives a car seat wins.</p>
+          <details class="sources-disclosure"><summary>Show sources (6)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">What survives a car seat</a></div><div>Runs on Fumes</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-20</div><div>&quot;car seat proof snack&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Snacks that don't melt, spill, or crumb, thread</a></div><div>Reddit (r/Parenting)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-16</div><div>&quot;mess proof snack thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The realistic snack list for the school run</a></div><div>Parents</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-11</div><div>&quot;school run snack list&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">What actually survives the diaper bag</a></div><div>TikTok</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-07</div><div>&quot;diaper bag survives video&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Community survey: family time-pressure values in 2026</a></div><div>General Social Survey (GSS)</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-03</div><div>&quot;family time pressure values series&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Time-use patterns for parents with young children</a></div><div>BLS American Time Use Survey</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-01</div><div>&quot;parent time use young children&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — lifestyle</div>
+          <p class="claim-text">Side-hustle hours get fueled the same way as the day job — fast, portable, no cleanup.</p>
+          <details class="sources-disclosure"><summary>Show sources (4)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Fueling hour three of the second job</a></div><div>Logistics of Lunch</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-18</div><div>&quot;side hustle fuel snack&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Eating between the day job and the side hustle, thread</a></div><div>Reddit (r/WorkingMoms)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-14</div><div>&quot;side hustle eating thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">How side-hustlers actually eat during a 14-hour day</a></div><div>Fast Company</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-09</div><div>&quot;side hustle eating habits&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Side-hustle lifestyle attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-04</div><div>&quot;side hustle attention trend&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — lifestyle</div>
+          <p class="claim-text">Desk-drawer stock is planned like a small pantry — nothing that needs a fridge, nothing that needs a fork.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The desk-drawer pantry</a></div><div>The Between Times</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-22</div><div>&quot;desk drawer pantry snack&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">What's in your desk drawer, thread</a></div><div>Reddit (r/WorkingMoms)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-18</div><div>&quot;desk drawer snack thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Desk-drawer restock day</a></div><div>TikTok</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-13</div><div>&quot;desk drawer restock video&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Desk-snack attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-08</div><div>&quot;desk snack attention trend&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Office snack spend by region</a></div><div>BEA Regional PCE</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-02</div><div>&quot;office snack spend regional&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <h3 style="margin-top:var(--space-6);">Behaviors</h3>
+
+        <div class="claim-block">
+          <div class="claim-kind">Behavior</div>
+          <p class="claim-text">Eats in transitional moments — the car, between meetings, at the gate — not at a table.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The no-table diet</a></div><div>Runs on Fumes</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-21</div><div>&quot;eating no table transitional&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">I haven't eaten at a table in months, thread</a></div><div>Reddit (r/WorkingMoms)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-17</div><div>&quot;eating at table never thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Lunch, between meetings, at my desk</a></div><div>TikTok</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-13</div><div>&quot;between meetings lunch video&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Coverage of the always-on eating pattern</a></div><div>GDELT news index</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-08</div><div>&quot;always on eating pattern coverage&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Transitional-eating attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-03</div><div>&quot;transitional eating attention trend&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Behavior</div>
+          <p class="claim-text">Chooses food based on how little it disrupts the schedule, not how photogenic it is.</p>
+          <details class="sources-disclosure"><summary>Show sources (4)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Disruption is the only metric that matters</a></div><div>Logistics of Lunch</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-19</div><div>&quot;food choice schedule disruption&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Ugly lunch, worked perfectly, thread</a></div><div>Reddit (r/Parenting)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-15</div><div>&quot;ugly lunch worked thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Why the least photogenic lunch wins on a busy day</a></div><div>Real Simple</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-10</div><div>&quot;unphotogenic lunch busy day&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Low-effort meal attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-05</div><div>&quot;low effort meal attention trend&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Behavior</div>
+          <p class="claim-text">Stockpiles grab-and-go options in bulk so there's never a moment without an option.</p>
+          <details class="sources-disclosure"><summary>Show sources (6)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The bulk-buy insurance policy</a></div><div>The Between Times</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-22</div><div>&quot;bulk buy grab and go insurance&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Costco run for the whole month, thread</a></div><div>Reddit (r/WorkingMoms)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-18</div><div>&quot;costco monthly run thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Restocking the snack shelf, monthly haul</a></div><div>TikTok</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-14</div><div>&quot;monthly snack haul video&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Bulk-snack-buying attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-09</div><div>&quot;bulk snack buying attention trend&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Bulk grocery spend by region</a></div><div>BEA Regional PCE</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-04</div><div>&quot;bulk grocery spend regional two&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Household grocery spend, ZIP-level</a></div><div>IRS SOI ZIP Income (reference dataset)</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-01</div><div>&quot;household grocery spend zip&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Behavior</div>
+          <p class="claim-text">Shares “what actually gets me through the day” content that skips the aspirational routine entirely.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">No aspiration, just logistics</a></div><div>Runs on Fumes</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-20</div><div>&quot;what gets me through the day&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Realistic day in my life: three jobs, one lunch break</a></div><div>YouTube</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-16</div><div>&quot;realistic day in the life video&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The unglamorous truth about my schedule, thread</a></div><div>Reddit (r/WorkingMoms)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-12</div><div>&quot;unglamorous schedule thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The anti-aspirational productivity content taking over</a></div><div>Fast Company</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-07</div><div>&quot;anti aspirational productivity content&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Realistic-day-in-the-life attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-02</div><div>&quot;realistic day in the life attention trend&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="community-panel hidden" data-community="4">
+      <div class="card">
+        <h3>Interests</h3>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — brand-adjacent</div>
+          <p class="claim-text">Protein targets get raised deliberately in midlife, framed as a response to changing hormones, not a diet trend.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Why my protein target went up at 48</a></div><div>The Second Spring</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-22</div><div>&quot;protein target perimenopause increase&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Clip: protein targets in perimenopause</a></div><div>YouTube</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-18</div><div>&quot;protein perimenopause clip&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Raised my protein and noticed a difference, thread</a></div><div>Reddit (r/Menopause)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-14</div><div>&quot;protein menopause thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Community survey: midlife health values in 2026</a></div><div>General Social Survey (GSS)</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-09</div><div>&quot;midlife health values series&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Protein intake and midlife health behaviors, survey update</a></div><div>CDC BRFSS</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-04</div><div>&quot;protein intake midlife survey&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — brand-adjacent</div>
+          <p class="claim-text">Greek yogurt is valued for stacking two midlife priorities at once — protein and calcium in one food.</p>
+          <details class="sources-disclosure"><summary>Show sources (6)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The one food that covers two boxes</a></div><div>Midlife Signal</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-21</div><div>&quot;greek yogurt protein calcium midlife&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Yogurt as the easy calcium-protein combo, thread</a></div><div>Reddit (r/Menopause)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-17</div><div>&quot;yogurt calcium protein thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The midlife case for Greek yogurt</a></div><div>Prevention</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-13</div><div>&quot;greek yogurt midlife case&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Greek yogurt midlife-nutrition attention trend</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-08</div><div>&quot;greek yogurt midlife attention trend&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">At-home dairy spend by region</a></div><div>BEA Regional PCE</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-05</div><div>&quot;dairy spend regional midlife&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Household food-at-home patterns, supplement</a></div><div>Census ACS / CPS supplement</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-01</div><div>&quot;food at home household survey midlife&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — brand-adjacent</div>
+          <p class="claim-text">Calcium is tracked deliberately, tied explicitly to bone-density concerns raised by hormonal change.</p>
+          <details class="sources-disclosure"><summary>Show sources (4)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Calcium isn't optional after 45</a></div><div>The Long Game</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-20</div><div>&quot;calcium bone density midlife&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Bone density scan results, what I changed, thread</a></div><div>Reddit (r/Menopause)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-16</div><div>&quot;bone density scan thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Calcium intake and bone-health behaviors, survey update</a></div><div>CDC BRFSS</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-10</div><div>&quot;calcium intake bone health survey&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Coverage of midlife bone-density awareness campaigns</a></div><div>GDELT news index</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-06</div><div>&quot;bone density awareness coverage&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — brand-adjacent</div>
+          <p class="claim-text">High-protein snacks fill the gap between meals without the sugar crash this community has learned to avoid.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The snack that doesn't crash you at 3pm</a></div><div>Midlife Signal</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-19</div><div>&quot;high protein snack no crash midlife&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Clip: my go-to midlife snack</a></div><div>TikTok</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-15</div><div>&quot;midlife snack clip&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Snacks that actually keep me steady, thread</a></div><div>Reddit (r/Menopause)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-11</div><div>&quot;steady snack menopause thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">High-protein snack midlife attention trend</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-07</div><div>&quot;high protein snack midlife attention trend&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The snack swaps midlife nutritionists actually recommend</a></div><div>Oprah Daily</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-02</div><div>&quot;snack swap midlife nutritionist&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — brand-adjacent</div>
+          <p class="claim-text">Shakes are a backup for the days symptoms make a full meal harder to manage, not a daily default.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The shake is for the hard days</a></div><div>The Second Spring</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-18</div><div>&quot;shake backup midlife symptom day&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Shake on the rough days, thread</a></div><div>Reddit (r/Menopause)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-14</div><div>&quot;shake rough day menopause thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">How midlife women are using protein shakes differently</a></div><div>Women's Health</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-09</div><div>&quot;protein shake midlife use&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Protein-shake midlife attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-05</div><div>&quot;protein shake midlife attention trend&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Time-use patterns around meal prep in midlife</a></div><div>BLS American Time Use Survey</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-01</div><div>&quot;meal prep time use midlife&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — lifestyle</div>
+          <p class="claim-text">Strength training gets reframed around bone density and function, replacing the calorie-burn goals of years past.</p>
+          <details class="sources-disclosure"><summary>Show sources (6)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Lifting for bones, not for burn</a></div><div>The Long Game</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-23</div><div>&quot;strength training bone density midlife&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Started lifting at 50, thread</a></div><div>Reddit (r/Menopause)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-19</div><div>&quot;started lifting 50 thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Clip: strength training after 45, what changed</a></div><div>TikTok</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-15</div><div>&quot;strength training after 45 clip&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Why strength training matters more after menopause</a></div><div>Women's Health</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-10</div><div>&quot;strength training menopause importance&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Community survey: midlife fitness values in 2026</a></div><div>General Social Survey (GSS)</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-06</div><div>&quot;midlife fitness values series&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Time-use patterns for midlife exercise</a></div><div>BLS American Time Use Survey</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-01</div><div>&quot;midlife exercise time use&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — lifestyle</div>
+          <p class="claim-text">Sleep disruption is treated as a hormonal issue to solve, not a personal failure to manage quietly.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Sleep isn't a discipline problem</a></div><div>Midlife Signal</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-22</div><div>&quot;sleep hormonal issue midlife&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">3am wake-ups, what's helped, thread</a></div><div>Reddit (r/Menopause)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-18</div><div>&quot;3am wake up menopause thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Why midlife sleep is different, and what helps</a></div><div>Prevention</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-13</div><div>&quot;midlife sleep different helps&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Sleep quality and hormonal-transition behaviors, survey update</a></div><div>CDC BRFSS</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-08</div><div>&quot;sleep quality hormonal survey&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Menopause-sleep attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-03</div><div>&quot;menopause sleep attention trend&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — lifestyle</div>
+          <p class="claim-text">Longevity content gets adopted early and specifically — this community wants the protocol, not the philosophy.</p>
+          <details class="sources-disclosure"><summary>Show sources (4)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Skip the philosophy, give me the protocol</a></div><div>The Long Game</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-21</div><div>&quot;longevity protocol midlife&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Longevity habits that actually stuck, thread</a></div><div>Reddit (r/Menopause)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-17</div><div>&quot;longevity habits stuck thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Coverage of the longevity trend among midlife women</a></div><div>GDELT news index</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-12</div><div>&quot;longevity trend midlife women coverage&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Longevity-content midlife attention trend</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-07</div><div>&quot;longevity midlife attention trend&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — lifestyle</div>
+          <p class="claim-text">Hormone wellness gets researched like a second job — clinical-adjacent content trusted over general wellness advice.</p>
+          <details class="sources-disclosure"><summary>Show sources (6)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">I read the studies so I could ask better questions</a></div><div>The Second Spring</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-20</div><div>&quot;hormone wellness research midlife&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Clip: protein targets in perimenopause</a></div><div>YouTube</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-16</div><div>&quot;hormone wellness clip perimenopause&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Questions I brought to my doctor, thread</a></div><div>Reddit (r/Menopause)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-12</div><div>&quot;doctor questions menopause thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">The hormone-health education wave</a></div><div>Oprah Daily</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-08</div><div>&quot;hormone health education wave&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Community survey: health-literacy values in 2026</a></div><div>General Social Survey (GSS)</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-04</div><div>&quot;health literacy values series&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Hormonal-transition health behaviors, survey update</a></div><div>CDC BRFSS</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-01</div><div>&quot;hormonal transition health survey&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Interest — lifestyle</div>
+          <p class="claim-text">Walking and low-impact movement are treated as legitimate training, not a fallback for ‘not really working out.’</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Walking counts, full stop</a></div><div>Midlife Signal</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-19</div><div>&quot;walking legitimate training midlife&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Walking is my whole routine now, thread</a></div><div>Reddit (r/Menopause)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-15</div><div>&quot;walking routine menopause thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Why low-impact movement is having a midlife moment</a></div><div>Prevention</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-10</div><div>&quot;low impact movement midlife trend&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Walking-routine midlife attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-06</div><div>&quot;walking routine midlife attention trend&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Time-use patterns for walking and low-impact exercise</a></div><div>BLS American Time Use Survey</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-01</div><div>&quot;walking low impact time use&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <h3 style="margin-top:var(--space-6);">Behaviors</h3>
+
+        <div class="claim-block">
+          <div class="claim-kind">Behavior</div>
+          <p class="claim-text">Treats symptom research as homework — reads clinical-adjacent content and brings specific questions to doctors.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">I read the studies so I could ask better questions</a></div><div>The Second Spring</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-21</div><div>&quot;clinical research homework menopause&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Questions I brought to my doctor, thread</a></div><div>Reddit (r/Menopause)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-17</div><div>&quot;doctor questions menopause thread two&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Clip: protein targets in perimenopause</a></div><div>YouTube</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-13</div><div>&quot;symptom research clip midlife&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Coverage of patient-led hormone-health research</a></div><div>GDELT news index</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-08</div><div>&quot;patient led hormone research coverage&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Hormone-health research attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-03</div><div>&quot;hormone health research attention trend&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Behavior</div>
+          <p class="claim-text">Rebuilds fitness routines around strength and bone density instead of the calorie-burn framing of decades past.</p>
+          <details class="sources-disclosure"><summary>Show sources (4)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Retiring the calorie-burn framing</a></div><div>The Long Game</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-20</div><div>&quot;retire calorie burn framing midlife&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Stopped counting calories, started counting sets, thread</a></div><div>Reddit (r/Menopause)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-16</div><div>&quot;stopped calories started sets thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Why strength training matters more after menopause</a></div><div>Women's Health</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-11</div><div>&quot;strength training after menopause matters&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Bone-density-training attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-06</div><div>&quot;bone density training attention trend&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Behavior</div>
+          <p class="claim-text">Compares notes on what actually worked in specific, dated terms (“this helped at month three”), not generic reassurance.</p>
+          <details class="sources-disclosure"><summary>Show sources (6)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Specific beats reassuring</a></div><div>Midlife Signal</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-22</div><div>&quot;specific dated comparison midlife&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">What helped at month three, thread</a></div><div>Reddit (r/Menopause)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-18</div><div>&quot;helped month three thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Clip: my three-month update</a></div><div>TikTok</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-14</div><div>&quot;three month update clip midlife&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Why dated timelines are more useful than general advice</a></div><div>Oprah Daily</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-09</div><div>&quot;dated timeline useful advice&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Community survey: peer-support values in 2026</a></div><div>General Social Survey (GSS)</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-05</div><div>&quot;peer support values series&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Symptom-management behaviors, survey update</a></div><div>CDC BRFSS</div><div><span class="source-class-badge">Identity</span></div><div>2026-07-01</div><div>&quot;symptom management behavior survey&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="claim-block">
+          <div class="claim-kind">Behavior</div>
+          <p class="claim-text">Reclaims the conversation publicly — posts about symptoms and solutions instead of treating menopause as private.</p>
+          <details class="sources-disclosure"><summary>Show sources (5)</summary>
+            <div class="source-table-wrapper" style="margin-top:8px;">
+              <div class="source-row head"><div>Title</div><div>Publisher</div><div>Source class</div><div>Retrieved</div><div>Discovering query</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Saying it out loud, finally</a></div><div>The Second Spring</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-19</div><div>&quot;menopause conversation public reclaim&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Midlife-strength carousel: lifting update + hormone explainer</a></div><div>Instagram</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-15</div><div>&quot;midlife strength hormone carousel&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Posting about this publicly changed everything, thread</a></div><div>Reddit (r/Menopause)</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-11</div><div>&quot;posting publicly menopause thread&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Coverage of the mainstreaming of menopause conversation</a></div><div>GDELT news index</div><div><span class="source-class-badge">Conversation</span></div><div>2026-07-06</div><div>&quot;menopause conversation mainstream coverage&quot;</div></div>
+              <div class="source-row"><div><a href="#" class="src-link">Public menopause conversation attention trend, Q2 2026</a></div><div>Wikimedia Pageviews</div><div><span class="source-class-badge">Behavior</span></div><div>2026-07-02</div><div>&quot;menopause conversation attention trend&quot;</div></div>
+            </div>
+          </details>
+        </div>
+
+      </div>
+    </div>
     </section>
 
     <!-- ======================= 6. EXPORT ======================= -->
@@ -1247,7 +2665,7 @@
         <p style="margin-bottom:0;"><strong>D6 — release audit gate</strong> (GPT-5.6, machine-readable pass/fail written into the report object):</p>
         <ul class="audit-check-list">
           <li><span>Unsupported claims</span><span class="pass-badge">0 flagged — pass</span></li>
-          <li><span>Broken source links</span><span class="pass-badge">0 of 69 — pass</span></li>
+          <li><span>Broken source links</span><span class="pass-badge">0 of 351 — pass</span></li>
           <li><span>Invalid counts (10 interests / 4 behaviors / 4 channels)</span><span class="pass-badge">pass</span></li>
           <li><span>Sensitive-trait review</span><span class="pass-badge">no flags — pass</span></li>
         </ul>
@@ -1258,7 +2676,7 @@
         <ol class="export-page-list">
           <li>Project Brief</li>
           <li>Micro-Community Summary + Connected DNA</li>
-          <li>Community 01 — Profile + Their World (The Strong Girl Internet)</li>
+          <li>Community 01 — Profile + Their World (Strong Girl Energy)</li>
           <li>Community 01 — How We Know</li>
           <li>Community 02 — Profile + Their World (The Wellness Maxxers)</li>
           <li>Community 02 — How We Know</li>
@@ -1368,6 +2786,48 @@
   Array.prototype.slice.call(document.querySelectorAll("[data-goto]")).forEach(function (b) {
     b.addEventListener("click", function () { goToStep(b.getAttribute("data-goto")); });
   });
+
+  /* ---------- Community switcher (shared between Community and How We Know) ---------- */
+  var COMMUNITY_NAMES = ["Strong Girl Energy", "The Wellness Maxxers", "The Little Treat Club", "The Hot Mess Express", "The Menopause Mavens"];
+  var selectedCommunity = 0;
+
+  function renderCommunitySelection() {
+    for (var i = 0; i < COMMUNITY_NAMES.length; i++) {
+      var communityPanel = document.querySelector('#screen-community .community-panel[data-community="' + i + '"]');
+      if (communityPanel) communityPanel.classList.toggle("hidden", i !== selectedCommunity);
+      var hwkPanel = document.querySelector('#screen-howweknow .community-panel[data-community="' + i + '"]');
+      if (hwkPanel) hwkPanel.classList.toggle("hidden", i !== selectedCommunity);
+    }
+    Array.prototype.slice.call(document.querySelectorAll(".community-pill")).forEach(function (btn) {
+      var idx = parseInt(btn.getAttribute("data-community-pill"), 10);
+      btn.classList.toggle("is-active", idx === selectedCommunity);
+    });
+    var communityHeading = document.getElementById("community-heading");
+    if (communityHeading) communityHeading.textContent = COMMUNITY_NAMES[selectedCommunity];
+    var communityDek = document.getElementById("community-dek");
+    if (communityDek) communityDek.textContent = "Full profile shown for Community 0" + (selectedCommunity + 1) + ". Use the community picker or the results page to view the others.";
+    var hwkHeading = document.getElementById("hwk-heading");
+    if (hwkHeading) hwkHeading.textContent = "How We Know — " + COMMUNITY_NAMES[selectedCommunity];
+  }
+
+  function selectCommunity(idx) {
+    selectedCommunity = idx;
+    renderCommunitySelection();
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll(".community-pill")).forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      selectCommunity(parseInt(btn.getAttribute("data-community-pill"), 10));
+    });
+  });
+
+  Array.prototype.slice.call(document.querySelectorAll('[data-goto="community"][data-community]')).forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      selectCommunity(parseInt(btn.getAttribute("data-community"), 10));
+    });
+  });
+
+  renderCommunitySelection();
 
   /* ---------- Toast ---------- */
   var toastEl = document.getElementById("toast");
