@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The eXplore Method &middot; eXplore by HumanCoded</title>
+<meta name="description" content="How eXplore finds and proves the micro-communities a brand already belongs to: listening across 15 sources, assembling communities from verifiable evidence, and testing every pattern before it ships.">
+<meta property="og:title" content="The eXplore Method">
+<meta property="og:description" content="We don't guess who your people are. We go listen. Every claim comes with receipts.">
+<meta property="og:type" content="article">
+<style>
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; }
+</style>
+<style>
+  :root {
+    --paper: #F3F4F1;
+    --surface: #FCFCFA;
+    --ink: #1F262E;
+    --ink-soft: #5B6470;
+    --line: #D8DBD4;
+    --hairline: #E4E6E0;
+    --coral: #DE5940;
+    --coral-deep: #B23F2A;
+    --accent-solid: #B23F2A;
+    --on-accent: #FFF6F2;
+    --wash: #FAECE7;
+    --dot: #A9AFA8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #14171B;
+      --surface: #1C2026;
+      --ink: #E8E9E4;
+      --ink-soft: #99A1AC;
+      --line: #343A43;
+      --hairline: #272C33;
+      --coral: #F0765A;
+      --coral-deep: #F58B70;
+      --accent-solid: #F0765A;
+      --on-accent: #14171B;
+      --wash: #31211C;
+      --dot: #4E555F;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #14171B;
+    --surface: #1C2026;
+    --ink: #E8E9E4;
+    --ink-soft: #99A1AC;
+    --line: #343A43;
+    --hairline: #272C33;
+    --coral: #F0765A;
+    --coral-deep: #F58B70;
+    --accent-solid: #F0765A;
+    --on-accent: #14171B;
+    --wash: #31211C;
+    --dot: #4E555F;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 50rem; margin: 0 auto; padding: 3.25rem 1.5rem 4rem; }
+
+  .serif { font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif; }
+  .monolabel {
+    font-family: "IBM Plex Mono", "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  a { color: var(--coral-deep); }
+  :focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: center;
+    padding-bottom: 2.25rem;
+    border-bottom: 2px solid var(--ink);
+  }
+  @media (max-width: 640px) { .hero { grid-template-columns: 1fr; } }
+  .hero .eyebrow { color: var(--coral-deep); margin: 0 0 1.1rem; }
+  h1 {
+    font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+    font-size: clamp(2.1rem, 5.5vw, 3rem);
+    line-height: 1.06;
+    font-weight: 700;
+    letter-spacing: -0.012em;
+    margin: 0 0 1.1rem;
+    text-wrap: balance;
+  }
+  .lede {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: 34rem;
+  }
+  .lede strong { color: var(--ink); font-weight: 650; }
+
+  .sonar { display: block; width: 100%; height: auto; }
+  .sonar .ring { fill: none; stroke: var(--line); stroke-dasharray: 3 6; stroke-width: 1.2; }
+  .sonar .ring.pulse { animation: breathe 6s ease-in-out infinite; transform-origin: 300px 150px; }
+  .sonar .ring.pulse.p2 { animation-delay: 3s; }
+  @keyframes breathe { 0%,100% { opacity: 0.45; } 50% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .sonar .ring.pulse { animation: none; } }
+  .sonar .voice { fill: var(--dot); }
+  .sonar .voice.faint { opacity: 0.55; }
+  .sonar .found { fill: var(--coral); }
+  .sonar .halo { fill: none; stroke: var(--coral); stroke-width: 1.6; stroke-dasharray: 5 4; }
+  .sonar .note {
+    font-family: "IBM Plex Mono", "SF Mono", Menlo, Consolas, monospace;
+    font-size: 10.5px;
+    fill: var(--ink-soft);
+    letter-spacing: 0.06em;
+  }
+  .sonar .note.hot { fill: var(--coral-deep); }
+  .sonar .lead { stroke: var(--ink-soft); stroke-width: 0.8; fill: none; opacity: 0.7; }
+
+  /* ---------- ledger stats ---------- */
+  .ledger {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    border-bottom: 1px solid var(--line);
+  }
+  .ledger .cell {
+    padding: 1.1rem 1.25rem 1.2rem 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .ledger .cell + .cell { padding-left: 1.25rem; border-left: 1px solid var(--hairline); }
+  @media (max-width: 640px) {
+    .ledger { grid-template-columns: 1fr 1fr; }
+    .ledger .cell:nth-child(odd) { border-left: none; padding-left: 0; }
+    .ledger .cell:nth-child(even) { border-left: 1px solid var(--hairline); padding-left: 1.25rem; }
+  }
+  .ledger .n {
+    font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    display: block;
+    font-variant-numeric: tabular-nums;
+    color: var(--coral-deep);
+  }
+  .ledger .l { font-size: 0.8rem; color: var(--ink-soft); display: block; margin-top: 0.3rem; line-height: 1.45; }
+
+  /* ---------- section heads ---------- */
+  h2 {
+    font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 3.25rem 0 0.9rem;
+    text-wrap: balance;
+  }
+  .sectionlabel {
+    color: var(--coral-deep);
+    display: block;
+    margin: 3.25rem 0 0.55rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--hairline);
+  }
+  .sectionlabel + h2 { margin-top: 0; }
+  p { margin: 0 0 1rem; max-width: 41rem; }
+
+  /* ---------- contrast columns ---------- */
+  .contrast {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin: 1.5rem 0 1.25rem;
+    border-top: 1px solid var(--ink);
+  }
+  @media (max-width: 640px) { .contrast { grid-template-columns: 1fr; } }
+  .con { padding: 1.1rem 1.4rem 1.2rem 0; }
+  .con + .con { border-left: 1px solid var(--line); padding-left: 1.4rem; padding-right: 0; }
+  @media (max-width: 640px) {
+    .con + .con { border-left: none; border-top: 1px solid var(--line); padding-left: 0; margin-top: 0.25rem; }
+  }
+  .con .head { display: block; margin-bottom: 0.8rem; }
+  .con.them .head { color: var(--ink-soft); }
+  .con.us .head { color: var(--coral-deep); }
+  .con ul { list-style: none; margin: 0; padding: 0; }
+  .con li {
+    font-size: 0.92rem;
+    padding-left: 1.5rem;
+    position: relative;
+    margin-bottom: 0.55rem;
+  }
+  .con li::before {
+    font-family: "IBM Plex Mono", "SF Mono", Menlo, monospace;
+    position: absolute; left: 0; top: 0;
+    font-weight: 700;
+  }
+  .con.them { color: var(--ink-soft); }
+  .con.them li::before { content: "\2715"; }
+  .con.us li::before { content: "\2713"; color: var(--coral-deep); }
+
+  /* ---------- journey trail ---------- */
+  .journey { position: relative; margin-top: 1.75rem; }
+  .journey::before {
+    content: "";
+    position: absolute;
+    left: 1.2rem;
+    top: 1.2rem;
+    bottom: 2.4rem;
+    border-left: 2px dotted var(--line);
+  }
+  .beat { position: relative; padding: 0 0 2.1rem 3.6rem; }
+  .beat:last-child { padding-bottom: 0.5rem; }
+  .beat .waypoint {
+    position: absolute; left: 0; top: -0.15rem;
+    width: 2.4rem; height: 2.4rem;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--coral);
+    color: var(--coral-deep);
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    font-size: 1.15rem; font-weight: 700;
+  }
+  .beat h3 {
+    font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+    font-size: 1.22rem;
+    font-weight: 700;
+    margin: 0 0 0.45rem;
+    line-height: 1.25;
+  }
+  .beat p { font-size: 0.96rem; margin-bottom: 0.6rem; }
+  .beat p:last-child { margin-bottom: 0; }
+  .beat .receipt {
+    font-family: "IBM Plex Mono", "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
+    padding: 0.55rem 0.8rem;
+    display: block;
+    max-width: 38rem;
+  }
+
+  /* ---------- tests ---------- */
+  .tests {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1rem 2rem;
+    list-style: none;
+    margin: 0.9rem 0 1rem;
+    padding: 0;
+    max-width: 41rem;
+  }
+  @media (max-width: 640px) { .tests { grid-template-columns: 1fr; } }
+  .tests li {
+    font-size: 0.9rem;
+    padding: 0.55rem 0 0.55rem 1.5rem;
+    border-top: 1px solid var(--hairline);
+    position: relative;
+    color: var(--ink-soft);
+  }
+  .tests li strong { color: var(--ink); font-weight: 650; display: block; }
+  .tests li::before {
+    content: "\2713";
+    font-family: "IBM Plex Mono", "SF Mono", Menlo, monospace;
+    position: absolute; left: 0; top: 0.55rem;
+    color: var(--coral-deep); font-weight: 700;
+  }
+
+  /* ---------- funnel ---------- */
+  .funnel { margin: 1.5rem auto 0.75rem; max-width: 36rem; }
+  .fbar {
+    margin: 0 auto 0.4rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 0.42rem 0.9rem;
+    display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+    min-width: 15rem;
+  }
+  .fbar .fl { font-size: 0.84rem; font-weight: 600; }
+  .fbar .fn {
+    font-family: "IBM Plex Mono", "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.8rem; font-variant-numeric: tabular-nums; white-space: nowrap;
+    color: var(--ink-soft);
+  }
+  .fbar.last { background: var(--accent-solid); border-color: var(--accent-solid); }
+  .fbar.last .fl, .fbar.last .fn { color: var(--on-accent); }
+  .fcap { font-size: 0.82rem; color: var(--ink-soft); text-align: center; margin: 0.75rem auto 0; max-width: 30rem; }
+
+  /* ---------- promises ---------- */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.4rem;
+  }
+  .pillar { border-top: 3px solid var(--coral); padding-top: 0.8rem; }
+  .pillar h4 {
+    font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+    font-size: 1.08rem; font-weight: 700; margin: 0 0 0.4rem;
+  }
+  .pillar p { font-size: 0.88rem; color: var(--ink-soft); margin: 0; }
+
+  .kicker {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--line);
+    margin-top: 3.25rem;
+    padding-top: 1rem;
+    font-family: "IBM Plex Mono", "SF Mono", Menlo, Consolas, monospace;
+    line-height: 1.7;
+  }
+
+  @media print {
+    body { background: #FFFFFF; }
+    .wrap { padding-top: 1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div>
+      <p class="eyebrow monolabel">eXplore by HumanCoded &middot; methodology</p>
+      <h1>We don&rsquo;t guess who your people are. We go listen.</h1>
+      <p class="lede">
+        Somewhere on the internet, right now, your future customers are talking to each
+        other &mdash; trading tips, comparing brands, asking for help. eXplore finds those
+        conversations, listens at scale, and comes back with the micro-communities your
+        brand already belongs to. <strong>Every claim comes with receipts.</strong>
+      </p>
+    </div>
+    <figure style="margin:0;">
+      <svg class="sonar" viewBox="0 0 460 320" role="img" aria-label="A field of scattered dots representing voices across the internet, with dashed listening rings and one highlighted cluster labeled as a community.">
+        <circle class="ring pulse" cx="300" cy="150" r="205"/>
+        <circle class="ring pulse p2" cx="300" cy="150" r="155"/>
+        <circle class="ring" cx="300" cy="150" r="110"/>
+        <circle class="ring" cx="300" cy="150" r="70"/>
+
+        <circle class="voice" cx="42" cy="62" r="3"/>
+        <circle class="voice faint" cx="88" cy="208" r="3"/>
+        <circle class="voice" cx="62" cy="292" r="3"/>
+        <circle class="voice faint" cx="128" cy="44" r="3"/>
+        <circle class="voice" cx="152" cy="142" r="3"/>
+        <circle class="voice" cx="118" cy="256" r="3"/>
+        <circle class="voice faint" cx="202" cy="82" r="3"/>
+        <circle class="voice" cx="212" cy="294" r="3"/>
+        <circle class="voice" cx="252" cy="44" r="3"/>
+        <circle class="voice faint" cx="186" cy="192" r="3"/>
+        <circle class="voice" cx="256" cy="232" r="3"/>
+        <circle class="voice faint" cx="332" cy="42" r="3"/>
+        <circle class="voice" cx="392" cy="88" r="3"/>
+        <circle class="voice" cx="416" cy="178" r="3"/>
+        <circle class="voice faint" cx="382" cy="258" r="3"/>
+        <circle class="voice" cx="334" cy="296" r="3"/>
+        <circle class="voice faint" cx="36" cy="150" r="3"/>
+        <circle class="voice" cx="96" cy="112" r="3"/>
+        <circle class="voice faint" cx="240" cy="128" r="3"/>
+        <circle class="voice" cx="352" cy="208" r="3"/>
+
+        <circle class="halo" cx="300" cy="150" r="30"/>
+        <circle class="found" cx="295" cy="144" r="3.4"/>
+        <circle class="found" cx="308" cy="151" r="3.4"/>
+        <circle class="found" cx="298" cy="160" r="3.4"/>
+        <circle class="found" cx="312" cy="141" r="3.4"/>
+        <circle class="found" cx="289" cy="153" r="3.4"/>
+        <circle class="found" cx="305" cy="165" r="3.4"/>
+
+        <path class="lead" d="M96 112 L74 96"/>
+        <text class="note" x="14" y="88">a voice</text>
+        <path class="lead" d="M300 118 L300 96"/>
+        <text class="note hot" x="252" y="86">a community</text>
+      </svg>
+      <figcaption class="monolabel" style="color: var(--ink-soft); letter-spacing: 0.1em; margin-top: 0.4rem; text-align: right;">listen wide &middot; find the signal</figcaption>
+    </figure>
+  </div>
+
+  <div class="ledger" style="margin-top: 0;">
+    <div class="cell"><span class="n">15</span><span class="l">places we listen, from TikTok to Instagram to Amazon reviews</span></div>
+    <div class="cell"><span class="n">~2,000</span><span class="l">individual human moments gathered per exploration</span></div>
+    <div class="cell"><span class="n">7</span><span class="l">tests a pattern must pass to become a community</span></div>
+    <div class="cell"><span class="n">100%</span><span class="l">of claims traceable to a named, linked source</span></div>
+  </div>
+
+  <span class="sectionlabel monolabel">the difference</span>
+  <h2>This is not an AI making things up</h2>
+  <p>
+    Ask a chatbot to describe your audience and it will confidently generate one &mdash; no
+    sources, no dates, no way to check it. eXplore works in the opposite direction: we never
+    prompt an AI to generate communities. Communities are <em>assembled from verifiable
+    evidence</em>, gathered from direct sources at the moment you ask.
+  </p>
+  <div class="contrast">
+    <div class="con them">
+      <span class="head monolabel">Prompting an LLM</span>
+      <ul>
+        <li>Generated from training data, frozen months or years ago</li>
+        <li>Vulnerable to unsubstantiated claims and hallucinations</li>
+        <li>No sources &mdash; nothing to verify, nothing to click</li>
+      </ul>
+    </div>
+    <div class="con us">
+      <span class="head monolabel">The eXplore method</span>
+      <ul>
+        <li>Evidence gathered live from direct sources during your exploration</li>
+        <li>Communities assembled from that evidence &mdash; and tested before they ship</li>
+        <li>Every claim links to the real people and places behind it</li>
+      </ul>
+    </div>
+  </div>
+  <p>
+    AI models do help along the way &mdash; reading sources, summarizing, drafting &mdash; but
+    they work under strict guardrails: anything they say that can&rsquo;t be traced to a
+    collected source is automatically thrown out, and an independent AI audits the result.
+  </p>
+
+  <span class="sectionlabel monolabel">the method</span>
+  <h2>The journey of one exploration</h2>
+
+  <div class="journey">
+    <div class="beat">
+      <div class="waypoint">1</div>
+      <h3>You tell us your hunches</h3>
+      <p>A short intake: your brand, who you think your people are, and the curiosities you
+      want chased down. Your hunches are the starting map &mdash; not the answer.</p>
+    </div>
+
+    <div class="beat">
+      <div class="waypoint">2</div>
+      <h3>We chart thirty-two trails</h3>
+      <p>Your brief becomes 32 tailored searches, sent into the 15 corners of the internet
+      where people genuinely talk: TikTok, Instagram, Facebook, Reddit threads and their
+      comment sections, YouTube, Amazon&rsquo;s verified-purchase reviews, independent forum
+      networks like Lemmy and Mastodon, Q&amp;A communities, news, and the open web.</p>
+    </div>
+
+    <div class="beat">
+      <div class="waypoint">3</div>
+      <h3>We gather, politely, with receipts</h3>
+      <p>Around 280 sources come back. Each is logged with its full provenance &mdash; where it
+      came from, when, and who was speaking. We follow every site&rsquo;s rules, take only a fair
+      share from each place, and never let one loud corner of the internet drown out the rest.</p>
+      <span class="receipt">every source carries: where &middot; when &middot; who spoke &middot; how we found it</span>
+      <p style="margin-top:0.8rem;">A key distinction happens here: a real person speaking is
+      a <strong>voice</strong>. A headline or a statistic is only <strong>background</strong>
+      &mdash; useful context, but nobody spoke, so it can never prove a community exists.</p>
+    </div>
+
+    <div class="beat">
+      <div class="waypoint">4</div>
+      <h3>We distill the voices into moments</h3>
+      <p>Every source is read closely and broken down into individual moments &mdash; one person
+      expressing one interest, habit, frustration, or want. Roughly 2,000 of them per
+      exploration, each still holding the thread back to exactly who said it and where. Copies
+      of the same post syndicated across sites are caught and counted once.</p>
+    </div>
+
+    <div class="beat">
+      <div class="waypoint">5</div>
+      <h3>Echoes become patterns &mdash; and patterns take an exam</h3>
+      <p>When voices in different places keep saying the same thing, that echo is a pattern.
+      About 200 patterns emerge in a typical exploration. Then comes the hard part: each one
+      must pass all seven of these tests to graduate.</p>
+      <ul class="tests">
+        <li><strong>A real shared motivation</strong> the voices genuinely want the same thing, not just similar words</li>
+        <li><strong>Real behavior</strong> people are doing something, not just talking</li>
+        <li><strong>Multiple independent sources</strong> heard in three-plus places across two-plus platforms &mdash; one subreddit can&rsquo;t mint a community</li>
+        <li><strong>Distinct</strong> genuinely different from its nearest neighbor, not the same group twice</li>
+        <li><strong>Contradictions faced</strong> conflicting evidence is reviewed, never ignored</li>
+        <li><strong>Sturdy</strong> remove any single source and the pattern still stands</li>
+        <li><strong>Respectful</strong> anything touching sensitive personal traits is screened before it can proceed</li>
+      </ul>
+      <p style="color: var(--ink-soft); font-size: 0.88rem;">Most patterns fail. That is the
+      method working: we would rather report fewer communities than invent one.</p>
+    </div>
+
+    <div class="beat">
+      <div class="waypoint">6</div>
+      <h3>The survivors become communities &mdash; then face the audit</h3>
+      <p>Each graduated pattern is written up as a micro-community &mdash; its shared identity,
+      interests, habits, brand affinities, and where it gathers &mdash; using <em>only its own
+      evidence</em>. Then a second, independent AI cross-examines the draft: are any claims
+      unsupported? Does anything contradict the evidence? Every source link is re-checked,
+      live. One failed check and the report goes to a human reviewer instead of to you.</p>
+    </div>
+  </div>
+
+  <span class="sectionlabel monolabel">the funnel</span>
+  <h2>From an internet of noise to a handful of truths</h2>
+  <div class="funnel">
+    <div class="fbar" style="width:100%"><span class="fl">Tailored searches</span><span class="fn">32</span></div>
+    <div class="fbar" style="width:87%"><span class="fl">Sources gathered, with receipts</span><span class="fn">~280</span></div>
+    <div class="fbar" style="width:74%"><span class="fl">Human moments distilled</span><span class="fn">~2,000</span></div>
+    <div class="fbar" style="width:60%"><span class="fl">Patterns found</span><span class="fn">~200</span></div>
+    <div class="fbar" style="width:46%"><span class="fl">Pass all 7 tests</span><span class="fn">a handful</span></div>
+    <div class="fbar last" style="width:34%"><span class="fl">In your report</span><span class="fn">up to 5</span></div>
+  </div>
+  <p class="fcap">The funnel is steep by design. Everything that falls out, falls out for a
+  reason we can show you.</p>
+
+  <span class="sectionlabel monolabel">the promises</span>
+  <h2>Three promises we build into every run</h2>
+  <div class="pillars">
+    <div class="pillar">
+      <h4>Real voices only</h4>
+      <p>Communities are proven by people speaking in public, in their own words &mdash; never
+      by headlines, statistics, or our own assumptions.</p>
+    </div>
+    <div class="pillar">
+      <h4>Every claim has receipts</h4>
+      <p>Click any statement in your report and see the actual sources behind it. No orphan
+      claims, ever.</p>
+    </div>
+    <div class="pillar">
+      <h4>No one grades their own homework</h4>
+      <p>The AI that writes your report is audited by a different one &mdash; and if the
+      evidence isn&rsquo;t there, we say &ldquo;not enough evidence&rdquo; instead of making
+      something up.</p>
+    </div>
+  </div>
+
+  <p class="kicker">
+    eXplore by HumanCoded &middot; figures reflect a typical exploration as of August 2026 and
+    vary with the brand and the evidence available &middot; your report arrives on the web, as
+    a PDF, and as a presentation deck &mdash; identical in every format
+  </p>
+</div>
+</body>
+</html>
